@@ -1,8 +1,8 @@
 ---
 /**
- * Sygnaturowy schemat KDevs jako proces decyzyjny: zapytanie klienta wpada,
- * „Automatyzacja" rozpoznaje sprawę i routuje ją do właściwego wyniku.
- * Lekka animacja (przepływ + kolejne zapalanie wyjść) w czystym SVG/CSS.
+ * Sygnaturowy schemat KDevs, czytelny dla nietechnicznego klienta:
+ * klient się odzywa → dzieje się automatycznie → konkretne, gotowe efekty.
+ * Lekka animacja (obrót trybika, kolejne „odhaczanie" efektów). Czysty HTML/CSS.
  * Dekoracyjny, ukryty przed czytnikami ekranu (treść jest w copy obok).
  */
 interface Props {
@@ -12,68 +12,93 @@ const { class: cls = '' } = Astro.props;
 ---
 
 <div class:list={['fd', cls]} aria-hidden="true">
-  <svg viewBox="0 0 560 430" role="img" fill="none">
-    <!-- Połączenia -->
-    <g class="wires">
-      <path class="wire" d="M160 215 H204" />
-      <path class="wire b b1" d="M356 198 C 384 198, 384 60, 404 60" />
-      <path class="wire b b2" d="M356 215 H404" />
-      <path class="wire b b3" d="M356 232 C 384 232, 384 370, 404 370" />
-    </g>
+  <!-- 1. Wejście -->
+  <div class="step">
+    <span class="ico">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.1 2.2Z"></path>
+      </svg>
+    </span>
+    <div class="txt">
+      <strong>Klient dzwoni albo pisze</strong>
+      <span>telefon, formularz, wiadomość</span>
+    </div>
+  </div>
 
-    <!-- Węzeł wejściowy -->
-    <g class="node">
-      <rect x="8" y="181" width="152" height="68" rx="12" />
-      <circle class="dot-in" cx="26" cy="207" r="4" />
-      <text class="t" x="40" y="211">
-        Zapytanie klienta
-      </text>
-      <text class="sub" x="40" y="229">
-        telefon · formularz · mail
-      </text>
-    </g>
+  <div class="arrow"></div>
 
-    <!-- Hub / router -->
-    <circle class="pulse" cx="280" cy="215" r="56" />
-    <g class="hub">
-      <rect x="204" y="167" width="152" height="96" rx="14" />
-      <text class="t hub-t" x="280" y="206" text-anchor="middle">
-        Automatyzacja
-      </text>
-      <text class="sub" x="280" y="227" text-anchor="middle">
-        rozpoznaje sprawę
-      </text>
-    </g>
+  <!-- 2. Automatyzacja -->
+  <div class="step hub">
+    <span class="ico gear">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <circle cx="12" cy="12" r="3.2"></circle>
+        <path d="M12 2.5v2.6M12 18.9v2.6M4.2 7l2.2 1.3M17.6 15.7l2.2 1.3M4.2 17l2.2-1.3M17.6 8.3l2.2-1.3"></path>
+      </svg>
+    </span>
+    <div class="txt">
+      <strong>Dzieje się automatycznie</strong>
+      <span>bez Ciebie, też w nocy i w weekend</span>
+    </div>
+  </div>
 
-    <!-- Wyjścia -->
-    <g class="out o1">
-      <rect x="404" y="33" width="150" height="54" rx="11" />
-      <text class="glyph" x="424" y="66">
-        ↩
-      </text>
-      <text class="label" x="444" y="65">
-        Szybka odpowiedź
-      </text>
-    </g>
-    <g class="out o2">
-      <rect x="404" y="188" width="150" height="54" rx="11" />
-      <text class="glyph" x="424" y="221">
-        ◷
-      </text>
-      <text class="label" x="444" y="220">
-        Zapis w kalendarzu
-      </text>
-    </g>
-    <g class="out o3">
-      <rect x="404" y="343" width="150" height="54" rx="11" />
-      <text class="glyph" x="424" y="376">
-        ₣
-      </text>
-      <text class="label" x="444" y="375">
-        Faktura
-      </text>
-    </g>
-  </svg>
+  <div class="arrow"></div>
+
+  <!-- 3. Gotowe efekty -->
+  <div class="done">
+    <div class="res r1">
+      <span class="chk">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12.5l4 4 10-10"></path>
+        </svg>
+      </span>
+      <span>Klient dostaje odpowiedź</span>
+    </div>
+    <div class="res r2">
+      <span class="chk">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12.5l4 4 10-10"></path>
+        </svg>
+      </span>
+      <span>Wizyta trafia do kalendarza</span>
+    </div>
+    <div class="res r3">
+      <span class="chk">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12.5l4 4 10-10"></path>
+        </svg>
+      </span>
+      <span>Faktura jest gotowa</span>
+    </div>
+  </div>
+
+  <p class="tagline">A Ty masz czas na swoją robotę.</p>
 </div>
 
 <style>
@@ -85,151 +110,158 @@ const { class: cls = '' } = Astro.props;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 16px;
-    padding: 1.1rem;
+    padding: 1.5rem;
     box-shadow: var(--shadow-soft);
-  }
-  .fd svg {
-    width: 100%;
-    height: auto;
-    display: block;
+    display: flex;
+    flex-direction: column;
   }
 
-  .fd text {
-    font-family: var(--font-sans);
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
   }
-  .fd .t {
+  .step .ico {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 11px;
+    background: var(--color-muted);
+    color: var(--color-ink-soft);
+  }
+  .step .ico svg {
+    width: 22px;
+    height: 22px;
+  }
+  .step .txt strong {
+    display: block;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 15px;
-    fill: var(--color-ink);
+    font-size: 1rem;
+    color: var(--color-ink);
   }
-  .fd .hub-t {
-    font-weight: 700;
-    fill: var(--color-accent-strong);
-  }
-  .fd .sub {
-    font-size: 11px;
-    fill: var(--color-ink-faint);
+  .step .txt span {
+    font-size: 0.82rem;
+    color: var(--color-ink-faint);
   }
 
-  /* Węzły */
-  .fd .node rect,
-  .fd .out rect {
-    fill: var(--color-surface);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
+  .step.hub {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
   }
-  .fd .hub rect {
-    fill: var(--color-accent-soft);
-    stroke: var(--color-accent);
-    stroke-width: 1.5;
+  .step.hub .ico {
+    background: var(--color-accent-strong);
+    color: #fff;
   }
-  .fd .dot-in {
-    fill: var(--color-accent);
+  .step.hub .txt strong {
+    color: var(--color-accent-strong);
   }
-  .fd .label {
-    font-size: 13px;
-    font-weight: 600;
-    fill: var(--color-ink);
+  .step.hub .gear svg {
+    transform-origin: center;
+    animation: spin 9s linear infinite;
   }
-  .fd .glyph {
-    font-size: 16px;
-    fill: var(--color-accent-strong);
-  }
-
-  /* Przewody z animowanym przepływem */
-  .fd .wire {
-    stroke: var(--color-accent);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-dasharray: 5 7;
-    animation: flow 0.9s linear infinite;
-  }
-  @keyframes flow {
+  @keyframes spin {
     to {
-      stroke-dashoffset: -24;
+      transform: rotate(360deg);
     }
   }
 
-  /* Pulsujący router */
-  .fd .pulse {
-    fill: var(--color-accent);
-    opacity: 0.12;
-    transform-origin: 280px 215px;
-    animation: pulse 2.6s ease-in-out infinite;
+  .arrow {
+    width: 2px;
+    height: 20px;
+    margin: 0.35rem auto;
+    background: var(--color-accent);
+    position: relative;
   }
-  @keyframes pulse {
-    0%,
-    100% {
-      transform: scale(0.82);
-      opacity: 0.06;
-    }
-    50% {
-      transform: scale(1.04);
-      opacity: 0.16;
-    }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid var(--color-accent);
   }
 
-  /* Routing: gałęzie i wyjścia zapalają się kolejno (efekt decyzji) */
-  .fd .b {
-    opacity: 0.4;
-    animation: route 4.8s ease-in-out infinite;
+  .done {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  .fd .out {
-    opacity: 0.55;
-    animation: route-glow 4.8s ease-in-out infinite;
+  .res {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-ink);
   }
-  .fd .b1,
-  .fd .o1 {
+  .res .chk {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 50%;
+    background: #138a5a;
+    color: #fff;
+  }
+  .res .chk svg {
+    width: 15px;
+    height: 15px;
+  }
+  /* Lekki, kolejny „puls" odhaczania */
+  .res .chk {
+    animation: tick 5.4s ease-in-out infinite;
+  }
+  .r1 .chk {
     animation-delay: 0s;
   }
-  .fd .b2,
-  .fd .o2 {
-    animation-delay: 1.6s;
+  .r2 .chk {
+    animation-delay: 0.5s;
   }
-  .fd .b3,
-  .fd .o3 {
-    animation-delay: 3.2s;
+  .r3 .chk {
+    animation-delay: 1s;
   }
-  @keyframes route {
+  @keyframes tick {
     0%,
-    4% {
-      opacity: 0.35;
-    }
-    10%,
-    28% {
-      opacity: 1;
-    }
-    36%,
+    70%,
     100% {
-      opacity: 0.35;
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(19 138 90 / 0);
+    }
+    8% {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 5px rgb(19 138 90 / 0.18);
+    }
+    16% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(19 138 90 / 0);
     }
   }
-  @keyframes route-glow {
-    0%,
-    4% {
-      opacity: 0.55;
-      filter: none;
-    }
-    14%,
-    26% {
-      opacity: 1;
-      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 55%, transparent));
-    }
-    36%,
-    100% {
-      opacity: 0.55;
-      filter: none;
-    }
+
+  .tagline {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-ink-soft);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fd .wire,
-    .fd .pulse,
-    .fd .b,
-    .fd .out {
+    .fd .gear svg,
+    .fd .res .chk {
       animation: none;
-      opacity: 1;
     }
   }
 </style>

@@ -1,0 +1,96 @@
+---
+import StronaLayout from '../../layouts/StronaLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Button from '../../components/ui/Button.astro';
+
+const punkty = [
+  {
+    t: 'Ładuje się w mniej niż 2 sekundy',
+    o: 'Wolna strona traci klientów, zanim się pokaże. Google też ją za to obniża.',
+  },
+  {
+    t: 'Wygląda dobrze na telefonie',
+    o: 'Większość ruchu to mobile. Jeśli na telefonie jest ciężko, klient odpada.',
+  },
+  {
+    t: 'Ma jeden jasny cel i widoczne CTA',
+    o: 'Odwiedzający ma od razu wiedzieć, co zrobić: zadzwonić, napisać, umówić się.',
+  },
+  {
+    t: 'Dane kontaktowe widać od razu',
+    o: 'Telefon klikalny na mobile, e-mail, formularz. Bez szukania.',
+  },
+  {
+    t: 'Jasna oferta i ceny, choćby „od”',
+    o: 'Brak cen odstrasza. „Od” wystarczy, żeby klient wiedział, czy go stać.',
+  },
+  { t: 'Dowód, że warto', o: 'Realizacje, opinie, konkretne efekty. Coś, co buduje zaufanie.' },
+  {
+    t: 'Podstawy SEO',
+    o: 'Poprawne tytuły, opisy i nagłówki, żeby strona pokazywała się w Google.',
+  },
+  {
+    t: 'Wpis w Google (profil firmy i mapa)',
+    o: 'Dla lokalnych firm to często pierwsze źródło telefonów.',
+  },
+  { t: 'Formularz, który działa', o: 'I trafia tam, gdzie trzeba, a nie w próżnię albo do spamu.' },
+  {
+    t: 'Certyfikat SSL i bezpieczeństwo',
+    o: 'Kłódka przy adresie. Bez niej przeglądarka straszy klienta.',
+  },
+  {
+    t: 'Analityka',
+    o: 'Żebyś wiedział, co działa, a nie zgadywał. Najlepiej bez cookie i banerów.',
+  },
+  {
+    t: 'Kod i domena należą do Ciebie',
+    o: 'Żebyś nie był uzależniony od wykonawcy i mógł przenieść projekt, gdy zechcesz.',
+  },
+];
+---
+
+<StronaLayout
+  title="Checklist strony firmowej"
+  description="Darmowa checklista: 12 rzeczy, które powinna mieć strona firmowej, żeby przynosiła klientów."
+  noindex
+>
+  <section>
+    <Container class="py-14 sm:py-16">
+      <p class="text-sm font-medium text-accent-strong">Darmowy materiał</p>
+      <h1 class="mt-2 max-w-[22ch] font-display text-[clamp(2rem,4.2vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.02em] text-ink">
+        Checklist: 12 rzeczy, które powinna mieć strona firmowej
+      </h1>
+      <p class="mt-4 max-w-[60ch] text-lg text-ink-soft">
+        Przejdź po liście i zaznacz, co masz. Każdy brak to miejsce, w którym tracisz klientów.
+        Możesz wydrukować tę stronę albo zapisać ją jako PDF (Ctrl/Cmd + P).
+      </p>
+
+      <ol class="mt-10 max-w-[70ch] space-y-4">
+        {punkty.map((p, i) => (
+          <li class="flex gap-4 rounded-card border border-border bg-surface p-5">
+            <span class="grid size-8 shrink-0 place-items-center rounded-[8px] border-2 border-accent/40 font-display text-sm font-bold text-accent-strong">
+              {i + 1}
+            </span>
+            <div>
+              <h2 class="font-display font-semibold text-ink">{p.t}</h2>
+              <p class="mt-1 text-ink-soft">{p.o}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-12 rounded-card bg-ink p-8 text-center text-white sm:p-10">
+        <h2 class="font-display text-2xl font-bold">Chcesz, żeby ktoś to po prostu zrobił?</h2>
+        <p class="mx-auto mt-2 max-w-[48ch] text-white/70">
+          Przejrzę Twoją stronę pod tę listę i powiem wprost, co poprawić. Bezpłatnie i bez
+          zobowiązań.
+        </p>
+        <div class="mt-5">
+          <Button href="/kontakt" variant="primary" size="lg">
+            Bezpłatna rozmowa
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</StronaLayout>

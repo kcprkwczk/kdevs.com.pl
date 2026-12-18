@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Container from '../ui/Container.astro';
 import Logo from '../ui/Logo.astro';
 import { footerNav } from '../../config/nav';
@@ -6,6 +7,10 @@ import { company } from '../../config/company';
 
 const ready = (v: string) => !v.startsWith('[[');
 const rok = new Date().getFullYear();
+
+const miasta = (await getCollection('lokalne', ({ data }) => !data.draft && !data.noindex)).sort(
+  (a, b) => a.data.kolejnosc - b.data.kolejnosc,
+);
 ---
 
 <footer class="mt-24 bg-ink text-white/70">
@@ -46,6 +51,22 @@ const rok = new Date().getFullYear();
       </nav>
     ))}
   </Container>
+
+  {miasta.length > 0 && (
+    <div class="border-t border-white/10">
+      <Container class="py-5 text-sm">
+        <span class="text-white/55">Obsługiwane miasta: </span>
+        {miasta.map((m, i) => (
+          <>
+            <a href={`/lokalnie/${m.id}`} class="text-white/70 hover:text-white">
+              {m.data.miasto}
+            </a>
+            {i < miasta.length - 1 && <span class="text-white/30"> · </span>}
+          </>
+        ))}
+      </Container>
+    </div>
+  )}
 
   <div class="border-t border-white/10">
     <Container class="flex flex-col gap-2 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">

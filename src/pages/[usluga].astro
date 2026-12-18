@@ -195,8 +195,59 @@ const jsonLd = [
     </Container>
   </section>
 
+  {/* Pakiety */}
+  {d.pakiety.length > 0 && (
+    <section id="cennik" class="scroll-mt-20 bg-muted">
+      <Container class="py-14 sm:py-16">
+        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+          Pakiety
+        </h2>
+        <p class="mt-3 max-w-[54ch] text-ink-soft">
+          Wybierz zakres dopasowany do etapu, na jakim jesteś. Większe projekty wyceniam
+          indywidualnie po rozmowie.
+        </p>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {d.pakiety.map((p) => (
+            <div
+              class:list={[
+                'flex flex-col rounded-card border bg-surface p-6',
+                p.wyrozniony ? 'border-accent ring-1 ring-accent' : 'border-border',
+              ]}
+            >
+              {p.wyrozniony && (
+                <span class="mb-3 w-fit rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
+                  Najczęściej wybierany
+                </span>
+              )}
+              <h3 class="font-display text-lg font-bold text-ink">{p.nazwa}</h3>
+              <p class="mt-1 font-display text-2xl font-bold text-accent-strong">{p.cena}</p>
+              <p class="mt-2 text-[0.95rem] text-ink-soft">{p.opis}</p>
+              <ul class="mt-4 grow space-y-2 text-[0.95rem]">
+                {p.zawiera.map((z) => (
+                  <li class="flex gap-2">
+                    <span class="font-bold text-accent-strong">✓</span>
+                    <span class="text-ink-soft">{z}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-5">
+                <Button
+                  href={cta.href}
+                  variant={p.wyrozniony ? 'primary' : 'secondary'}
+                  class="w-full"
+                >
+                  {cta.tekst}
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
   {/* Cena i czas */}
-  <section id="cennik" class="scroll-mt-20">
+  <section class="scroll-mt-20">
     <Container class="py-14 sm:py-16">
       <div class="rounded-card bg-ink p-8 text-white sm:p-10">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

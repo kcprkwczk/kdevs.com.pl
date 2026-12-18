@@ -51,6 +51,17 @@ const uslugi = defineCollection({
       proces: z.array(z.object({ tytul: z.string(), opis: z.string() })).default([]),
       faqKategoria: z.string().optional(), // dociąga wpisy FAQ o tej kategorii
       powiazaneUslugi: z.array(reference('uslugi')).default([]),
+      pakiety: z
+        .array(
+          z.object({
+            nazwa: z.string(),
+            cena: z.string(),
+            opis: z.string(),
+            zawiera: z.array(z.string()).default([]),
+            wyrozniony: z.boolean().default(false),
+          }),
+        )
+        .default([]),
       cta: z.object({ tekst: z.string(), href: z.string() }).optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),

@@ -41,7 +41,7 @@ export const company = {
   // Social / profile zawodowe
   social: {
     github: '[[DO UZUPEŁNIENIA: URL GitHub (opcjonalnie)]]',
-    linkedin: '[[DO UZUPEŁNIENIA: URL LinkedIn (opcjonalnie)]]',
+    linkedin: 'https://www.linkedin.com/in/kacper-kawczak-864448247/',
   },
 
   // Godziny kontaktu (opcjonalnie, dla LocalBusiness)

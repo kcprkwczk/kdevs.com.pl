@@ -1,0 +1,108 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import { company } from '../../config/company';
+
+const ready = (v: string) => !v.startsWith('[[');
+const telHref = ready(company.telefonHref) ? `tel:${company.telefonHref}` : null;
+const mailHref = ready(company.email) ? `mailto:${company.email}` : null;
+
+const inputCls =
+  'w-full rounded-btn border border-white/15 bg-white/5 px-4 py-2.5 text-white placeholder:text-white/40 focus-visible:outline-2 focus-visible:outline-accent';
+const labelCls = 'mb-1.5 block text-sm font-medium text-white/80';
+---
+
+<section>
+  <Container class="pb-8 pt-16 sm:pt-20">
+    <div class="rounded-card bg-ink p-8 text-white sm:p-10 lg:p-12">
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <div>
+          <h2 class="font-display text-[clamp(1.8rem,3.6vw,2.4rem)] font-bold tracking-tight">
+            Porozmawiajmy o Twojej firmie
+          </h2>
+          <p class="mt-4 max-w-[42ch] text-white/70">
+            Opisz w dwóch zdaniach, z czym się mierzysz. Odpowiadam osobiście i mówię wprost, czy i
+            jak mogę pomóc. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.
+          </p>
+
+          <div class="mt-8 space-y-3 text-white/80">
+            {
+              telHref ? (
+                <a
+                  href={telHref}
+                  class="flex items-center gap-3 hover:text-white"
+                  data-umami-event="tel-cta"
+                >
+                  <span class="grid size-9 place-items-center rounded-full bg-white/10">☎</span>
+                  {company.telefon}
+                </a>
+              ) : (
+                <p class="text-sm text-white/50">Telefon: do uzupełnienia</p>
+              )
+            }
+            {
+              mailHref ? (
+                <a
+                  href={mailHref}
+                  class="flex items-center gap-3 hover:text-white"
+                  data-umami-event="email-cta"
+                >
+                  <span class="grid size-9 place-items-center rounded-full bg-white/10">@</span>
+                  {company.email}
+                </a>
+              ) : (
+                <p class="text-sm text-white/50">E-mail: do uzupełnienia</p>
+              )
+            }
+          </div>
+        </div>
+
+        <form method="POST" action="/api/contact" class="flex flex-col gap-4">
+          <!-- Honeypot: ukryte pole, które wypełniają tylko boty -->
+          <div class="absolute left-[-9999px]" aria-hidden="true">
+            <label>Nie wypełniaj tego pola<input type="text" name="_firma" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class={labelCls} for="imie">Imię</label>
+              <input class={inputCls} id="imie" name="imie" type="text" required autocomplete="name" />
+            </div>
+            <div>
+              <label class={labelCls} for="email">E-mail</label>
+              <input
+                class={inputCls}
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class={labelCls} for="wiadomosc">W czym mogę pomóc?</label>
+            <textarea class={inputCls} id="wiadomosc" name="wiadomosc" rows="4" required></textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-sm text-white/70">
+            <input type="checkbox" name="zgoda" required class="mt-1 size-4 shrink-0 accent-accent" />
+            <span>
+              Zgadzam się na kontakt w sprawie zapytania. Szczegóły w
+              <a href="/polityka-prywatnosci" class="underline hover:text-white"
+                >polityce prywatności</a
+              >.
+            </span>
+          </label>
+
+          <div class="mt-1">
+            <Button type="submit" variant="primary" size="lg" data-umami-event="formularz-home-wyslij">
+              Wyślij zapytanie
+            </Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </Container>
+</section>

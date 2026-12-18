@@ -18,6 +18,9 @@ logs/
 # Lighthouse CI
 .lighthouseci/
 
+# Playwright MCP (screenshoty/snapshoty robocze)
+.playwright-mcp/
+
 # narzędzia / cache
 .astro-og-canvas/
 

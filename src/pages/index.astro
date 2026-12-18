@@ -1,24 +1,22 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-// PLACEHOLDER fundamentu — zostanie zastąpiony właściwą stroną główną
-// po wyborze kierunku designu (etap 3). Służy tylko weryfikacji toolchainu.
+import StronaLayout from '../layouts/StronaLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problemy from '../components/sections/Problemy.astro';
+import Uslugi from '../components/sections/Uslugi.astro';
+import Proces from '../components/sections/Proces.astro';
+import RealizacjeTeaser from '../components/sections/RealizacjeTeaser.astro';
+import OMnie from '../components/sections/OMnie.astro';
+import Faq from '../components/sections/Faq.astro';
+import CtaFormularz from '../components/sections/CtaFormularz.astro';
 ---
 
-<BaseLayout>
-  <main class="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center px-6 text-center">
-    <p
-      class="mb-5 inline-flex items-center gap-2 rounded-pill border border-border bg-muted px-3 py-1 text-sm font-medium text-ink-soft"
-    >
-      <span class="inline-block size-2 rounded-pill bg-accent"></span>
-      Fundament projektu
-    </p>
-    <h1 class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">KDevs</h1>
-    <p class="mt-4 text-balance text-lg text-ink-soft">
-      Strony, aplikacje i automatyzacje, które przynoszą klientów i oszczędzają czas.
-    </p>
-    <p class="mt-8 text-sm text-ink-faint">
-      Strona w budowie — trwa dobór kierunku wizualnego.
-    </p>
-  </main>
-</BaseLayout>
+<StronaLayout>
+  <Hero />
+  <Problemy />
+  <Uslugi />
+  <Proces />
+  <RealizacjeTeaser />
+  <OMnie />
+  <Faq />
+  <CtaFormularz />
+</StronaLayout>

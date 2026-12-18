@@ -1,0 +1,26 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  dokladnyTytul?: boolean;
+}
+const { title, description, dokladnyTytul } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} dokladnyTytul={dokladnyTytul}>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-btn focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"
+  >
+    Przejdź do treści
+  </a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import FlowDiagram from '../ui/FlowDiagram.astro';
+---
+
+<section class="relative overflow-hidden">
+  <Container
+    class="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24"
+  >
+    <div>
+      <h1
+        class="font-display text-[clamp(2.3rem,5vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.025em] text-ink"
+      >
+        Strony i automatyzacje, które przynoszą klientów i oszczędzają czas.
+      </h1>
+      <p class="mt-5 max-w-[46ch] text-lg text-ink-soft">
+        Dla małych i średnich firm w całej Polsce. Jedna osoba od pierwszej rozmowy po wdrożenie.
+        Jasne ceny, konkretny plan, bez pośredników.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/kontakt" variant="primary" size="lg" data-umami-event="cta-hero-rozmowa">
+          Bezpłatna rozmowa
+        </Button>
+        <Button href="#uslugi" variant="secondary" size="lg">Zobacz usługi</Button>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-faint">
+        <li class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-accent"></span>Odpowiadam osobiście
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-accent"></span>Wyceny z góry
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-accent"></span>Kod i domena zostają Twoje
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <FlowDiagram />
+    </div>
+  </Container>
+</section>

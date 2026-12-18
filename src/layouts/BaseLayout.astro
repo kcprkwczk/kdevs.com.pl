@@ -1,12 +1,13 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../config/site';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Jeśli true, tytuł jest użyty dosłownie (bez szablonu "%s — KDevs"). */
+  /** Jeśli true, tytuł jest użyty dosłownie (bez szablonu „%s — KDevs”). */
   dokladnyTytul?: boolean;
 }
 
@@ -28,8 +29,13 @@ const pelnyTytul = !title
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Font cssVariable="--font-plex-sans" preload />
+    <Font cssVariable="--font-space-grotesk" preload />
+
     <title>{pelnyTytul}</title>
     <meta name="description" content={description} />
+
     <ClientRouter />
     <!-- Pełny komponent <SEO> (OG, JSON-LD, canonical) dołączany na etapie SEO. -->
   </head>

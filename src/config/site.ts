@@ -9,12 +9,12 @@ export const site = {
   name: 'KDevs',
 
   // Domyślny tytuł (strona główna) oraz szablon dla podstron (%s = tytuł strony).
-  titleDefault: 'KDevs — strony, aplikacje i automatyzacje dla firm',
-  titleTemplate: '%s — KDevs',
+  titleDefault: 'Strony, aplikacje i automatyzacje dla firm | KDevs',
+  titleTemplate: '%s | KDevs',
 
   // Domyślny meta description (nadpisywany per strona).
   description:
-    'Strony internetowe, aplikacje i automatyzacje, które przynoszą klientów i oszczędzają czas. Jedna osoba od początku do końca — bez pośredników. Śląsk i Małopolska.',
+    'Strony internetowe, aplikacje i automatyzacje, które przynoszą klientów i oszczędzają czas. Jedna osoba od początku do końca, bez pośredników. Zdalnie w całej Polsce.',
 
   // Domyślny obraz OG (generowany na etapie SEO).
   ogImageDefault: '/open-graph/default.png',

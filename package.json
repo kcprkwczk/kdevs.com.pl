@@ -8,9 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && prettier --check . && astro build && node scripts/seo-lint.mjs && node scripts/link-check.mjs",
+    "typecheck": "astro check",
+    "seo-lint": "node scripts/seo-lint.mjs",
+    "link-check": "node scripts/link-check.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "astro"
@@ -28,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.18.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/nodemailer": "^8.0.2",

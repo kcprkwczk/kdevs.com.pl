@@ -35,22 +35,29 @@ try {
 
 for (const plik of pliki) {
   const html = readFileSync(plik, 'utf8');
-  const url = '/' + relative(DIST, plik).replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  const url =
+    '/' +
+    relative(DIST, plik)
+      .replace(/(^|\/)index\.html$/, '$1')
+      .replace(/\.html$/, '');
   const noindex = /name="robots"\s+content="noindex/.test(html);
 
   const title = (html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').trim();
   if (!title) bledy.push(`${url} — brak <title>`);
   else {
-    if (title.length > MAX_TITLE) ostrzezenia.push(`${url} — title ma ${title.length} znaków (>${MAX_TITLE})`);
+    if (title.length > MAX_TITLE)
+      ostrzezenia.push(`${url} — title ma ${title.length} znaków (>${MAX_TITLE})`);
     if (!noindex) {
-      if (tytuly.has(title)) bledy.push(`${url} — zduplikowany <title> (również: ${tytuly.get(title)})`);
+      if (tytuly.has(title))
+        bledy.push(`${url} — zduplikowany <title> (również: ${tytuly.get(title)})`);
       else tytuly.set(title, url);
     }
   }
 
   const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   if (!desc) bledy.push(`${url} — brak meta description`);
-  else if (desc.length > MAX_DESC) ostrzezenia.push(`${url} — description ma ${desc.length} znaków (>${MAX_DESC})`);
+  else if (desc.length > MAX_DESC)
+    ostrzezenia.push(`${url} — description ma ${desc.length} znaków (>${MAX_DESC})`);
 
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1 === 0) bledy.push(`${url} — brak <h1>`);

@@ -35,4 +35,6 @@ const cl = ['', base, sizes[size], variants[variant], cls].join(' ');
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag class={cl} {...href ? { href } : { type }} {...rest}><slot /></Tag>
+<Tag class={cl} {...(href ? { href } : { type })} {...rest}>
+  <slot />
+</Tag>

@@ -16,57 +16,59 @@ const rok = new Date().getFullYear();
         Strony, aplikacje i automatyzacje dla małych i średnich firm. Jedna osoba od pierwszej
         rozmowy po wdrożenie.
       </p>
-      <p class="mt-4 text-sm text-white/50">
+      <p class="mt-4 text-sm text-white/70">
         Pracuję zdalnie w całej Polsce. Bliżej: {company.obszarDzialania.join(' · ')}.
       </p>
       <div class="mt-4 flex gap-4 text-sm">
-        {
-          ready(company.social.linkedin) && (
-            <a href={company.social.linkedin} class="text-white/60 hover:text-white">
-              LinkedIn
-            </a>
-          )
-        }
-        <a href={company.stronaOsobista} class="text-white/60 hover:text-white">kdevs.app</a>
+        {ready(company.social.linkedin) && (
+          <a href={company.social.linkedin} class="text-white/60 hover:text-white">
+            LinkedIn
+          </a>
+        )}
+        <a href={company.stronaOsobista} class="text-white/60 hover:text-white">
+          kdevs.app
+        </a>
       </div>
     </div>
 
-    {
-      footerNav.map((grupa) => (
-        <nav aria-label={grupa.tytul}>
-          <h2 class="mb-3 text-sm font-semibold text-white">{grupa.tytul}</h2>
-          <ul class="space-y-2 text-sm">
-            {grupa.items.map((item) => (
-              <li>
-                <a href={item.href} class="text-white/60 transition-colors hover:text-white">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ))
-    }
+    {footerNav.map((grupa) => (
+      <nav aria-label={grupa.tytul}>
+        <h2 class="mb-3 text-sm font-semibold text-white">{grupa.tytul}</h2>
+        <ul class="space-y-2 text-sm">
+          {grupa.items.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/60 transition-colors hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
   </Container>
 
   <div class="border-t border-white/10">
-    <Container class="flex flex-col gap-2 py-5 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
+    <Container class="flex flex-col gap-2 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {rok} KDevs{ready(company.nip) && <span> · NIP {company.nip}</span>}
       </p>
       <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        {
-          ready(company.email) ? (
-            <a href={`mailto:${company.email}`} class="hover:text-white" data-umami-event="email-stopka">
-              {company.email}
-            </a>
-          ) : (
-            <a href="/kontakt" class="hover:text-white">
-              Napisz przez formularz
-            </a>
-          )
-        }
-        <a href="/polityka-prywatnosci" class="hover:text-white">Polityka prywatności</a>
+        {ready(company.email) ? (
+          <a
+            href={`mailto:${company.email}`}
+            class="hover:text-white"
+            data-umami-event="email-stopka"
+          >
+            {company.email}
+          </a>
+        ) : (
+          <a href="/kontakt" class="hover:text-white">
+            Napisz przez formularz
+          </a>
+        )}
+        <a href="/polityka-prywatnosci" class="hover:text-white">
+          Polityka prywatności
+        </a>
       </p>
     </Container>
   </div>

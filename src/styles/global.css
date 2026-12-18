@@ -12,7 +12,7 @@
   /* Neutrale */
   --color-ink: #0e1726; /* główny tekst / nagłówki */
   --color-ink-soft: #51607a; /* tekst drugorzędny */
-  --color-ink-faint: #8894a8; /* podpisy, metadane */
+  --color-ink-faint: #5f697e; /* podpisy, metadane (kontrast WCAG AA) */
   --color-bg: #f6f8fb; /* tło strony */
   --color-surface: #ffffff; /* karty / panele */
   --color-muted: #eef2f8; /* subtelne tła sekcji */

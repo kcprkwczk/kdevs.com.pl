@@ -24,7 +24,14 @@ function Pole({
       <label className={labelCls} htmlFor={name}>
         {label}
       </label>
-      <input className={inputCls} id={name} name={name} type={type} required={required} autoComplete={autoComplete} />
+      <input
+        className={inputCls}
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        autoComplete={autoComplete}
+      />
     </div>
   );
 }
@@ -45,11 +52,16 @@ export default function FormularzKontaktowy() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(dane),
       });
-      const json = (await res.json().catch(() => ({ ok: res.ok }))) as { ok?: boolean; error?: string };
+      const json = (await res.json().catch(() => ({ ok: res.ok }))) as {
+        ok?: boolean;
+        error?: string;
+      };
       if (res.ok && json.ok) {
         setStatus('ok');
         form.reset();
-        (window as unknown as { umami?: { track?: (e: string) => void } }).umami?.track?.('formularz-wyslany');
+        (window as unknown as { umami?: { track?: (e: string) => void } }).umami?.track?.(
+          'formularz-wyslany',
+        );
       } else {
         setStatus('blad');
         setBlad(json.error ?? 'Coś poszło nie tak. Spróbuj ponownie.');
@@ -97,7 +109,12 @@ export default function FormularzKontaktowy() {
       </div>
 
       <label className="flex items-start gap-2.5 text-sm text-ink-soft">
-        <input type="checkbox" name="zgoda" required className="mt-1 size-4 shrink-0 accent-[#1f5eff]" />
+        <input
+          type="checkbox"
+          name="zgoda"
+          required
+          className="mt-1 size-4 shrink-0 accent-[#1f5eff]"
+        />
         <span>
           Zgadzam się na kontakt w sprawie zapytania. Szczegóły w{' '}
           <a href="/polityka-prywatnosci" className="text-accent-strong underline">

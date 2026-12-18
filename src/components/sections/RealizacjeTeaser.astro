@@ -28,43 +28,43 @@ const typLabel: Record<string, string> = {
           Realizacje i koncepty
         </h2>
         <p class="mt-3 text-ink-soft">
-          Startuję z konceptami, czyli pomysłami pokazującymi, co da się zrobić. Prawdziwe
-          wdrożenia będą tu dopisywane. Nie udaję cudzych projektów za swoje.
+          Startuję z konceptami, czyli pomysłami pokazującymi, co da się zrobić. Prawdziwe wdrożenia
+          będą tu dopisywane. Nie udaję cudzych projektów za swoje.
         </p>
       </div>
-      <Button href="/realizacje" variant="ghost" class="shrink-0">Zobacz wszystkie</Button>
+      <Button href="/realizacje" variant="ghost" class="shrink-0">
+        Zobacz wszystkie
+      </Button>
     </div>
 
     <div class="mt-10 grid gap-5 md:grid-cols-3">
-      {
-        realizacje.map((r) => (
-          <a
-            href={`/realizacje/${r.id}`}
-            class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+      {realizacje.map((r) => (
+        <a
+          href={`/realizacje/${r.id}`}
+          class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+        >
+          <div
+            class="relative flex h-28 items-end p-4"
+            style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
           >
-            <div
-              class="relative flex h-28 items-end p-4"
-              style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
-            >
-              <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
-                {typLabel[r.data.typ]}
-              </span>
+            <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
+              {typLabel[r.data.typ]}
+            </span>
+          </div>
+          <div class="flex grow flex-col p-5">
+            <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h3>
+            {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {r.data.uslugi.map((u) => (
+                <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">
+                  {uslugaLabel[u] ?? u}
+                </span>
+              ))}
             </div>
-            <div class="flex grow flex-col p-5">
-              <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
-              <h3 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h3>
-              {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                {r.data.uslugi.map((u) => (
-                  <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">
-                    {uslugaLabel[u] ?? u}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </a>
-        ))
-      }
+          </div>
+        </a>
+      ))}
     </div>
   </Container>
 </section>

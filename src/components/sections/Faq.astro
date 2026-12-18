@@ -26,29 +26,27 @@ const faq = (
       </div>
 
       <div class="divide-y divide-border rounded-card border border-border bg-surface">
-        {
-          faq.map((item) => (
-            <details class="group px-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                {item.data.pytanie}
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  class="shrink-0 text-accent-strong transition-transform duration-200 group-open:rotate-45"
-                  aria-hidden="true"
-                >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-              </summary>
-              <p class="pb-5 text-ink-soft">{item.data.odpowiedz}</p>
-            </details>
-          ))
-        }
+        {faq.map((item) => (
+          <details class="group px-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              {item.data.pytanie}
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="shrink-0 text-accent-strong transition-transform duration-200 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <p class="pb-5 text-ink-soft">{item.data.odpowiedz}</p>
+          </details>
+        ))}
       </div>
     </div>
   </Container>

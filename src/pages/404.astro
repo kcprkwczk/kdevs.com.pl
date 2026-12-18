@@ -23,7 +23,11 @@ const linki = [
         dalej.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        {linki.map((l) => <Button href={l.href} variant="secondary">{l.label}</Button>)}
+        {linki.map((l) => (
+          <Button href={l.href} variant="secondary">
+            {l.label}
+          </Button>
+        ))}
       </div>
     </Container>
   </section>

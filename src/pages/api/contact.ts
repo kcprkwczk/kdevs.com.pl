@@ -10,7 +10,9 @@ const schema = z.object({
   email: z.string().trim().email('Podaj poprawny adres e-mail.'),
   telefon: z.string().trim().max(40).optional().or(z.literal('')),
   wiadomosc: z.string().trim().min(5, 'Napisz kilka słów o tym, czego potrzebujesz.').max(5000),
-  zgoda: z.any().refine((v) => v === 'on' || v === true || v === 'true', 'Zaznacz zgodę na kontakt.'),
+  zgoda: z
+    .any()
+    .refine((v) => v === 'on' || v === true || v === 'true', 'Zaznacz zgodę na kontakt.'),
 });
 
 // Prosty rate limit per IP (pamięć procesu, wystarcza dla jednej instancji).
@@ -99,7 +101,10 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
       });
     } catch (e) {
       console.error('[kontakt] Błąd wysyłki:', e);
-      return blad(502, 'Nie udało się wysłać. Spróbuj ponownie albo napisz bezpośrednio na e-mail.');
+      return blad(
+        502,
+        'Nie udało się wysłać. Spróbuj ponownie albo napisz bezpośrednio na e-mail.',
+      );
     }
   }
 

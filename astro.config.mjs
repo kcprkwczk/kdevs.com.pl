@@ -14,11 +14,7 @@ export default defineConfig({
   site: 'https://kdevs.com.pl',
   // Statyczny output. Tylko /api/contact jest renderowane na żądanie (prerender = false).
   adapter: node({ mode: 'standalone' }),
-  integrations: [
-    mdx(),
-    react(),
-    sitemap({ filter: (page) => !page.includes('/open-graph') }),
-  ],
+  integrations: [mdx(), react(), sitemap({ filter: (page) => !page.includes('/open-graph') })],
   image: {
     // Tailwind v4 używa @layer (niższa specyficzność). Astro domyślnie dodaje
     // style obrazów przez :where(), które wygrywają z Tailwindem — wyłączamy je.
@@ -26,8 +22,18 @@ export default defineConfig({
   },
   // Natywne, self-hosted fonty (Fonts API). Kierunek „Schemat": display + body.
   fonts: [
-    { provider: fontsource, name: 'Space Grotesk', cssVariable: '--font-space-grotesk', weights: [500, 700] },
-    { provider: fontsource, name: 'IBM Plex Sans', cssVariable: '--font-plex-sans', weights: [400, 500, 600] },
+    {
+      provider: fontsource,
+      name: 'Space Grotesk',
+      cssVariable: '--font-space-grotesk',
+      weights: [500, 700],
+    },
+    {
+      provider: fontsource,
+      name: 'IBM Plex Sans',
+      cssVariable: '--font-plex-sans',
+      weights: [400, 500, 600],
+    },
   ],
   vite: {
     plugins: [tailwindcss()],

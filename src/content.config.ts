@@ -38,9 +38,7 @@ const uslugi = defineCollection({
       kolejnosc: z.number().default(99), // kolejność na liście usług
       problem: z.string().optional(), // sekcja "problem klienta"
       rozwiazanie: z.string().optional(), // sekcja "rozwiązanie"
-      coDostajesz: z
-        .array(z.object({ tytul: z.string(), opis: z.string() }))
-        .default([]),
+      coDostajesz: z.array(z.object({ tytul: z.string(), opis: z.string() })).default([]),
       zastosowania: z
         .array(
           z.object({
@@ -50,9 +48,7 @@ const uslugi = defineCollection({
           }),
         )
         .default([]),
-      proces: z
-        .array(z.object({ tytul: z.string(), opis: z.string() }))
-        .default([]),
+      proces: z.array(z.object({ tytul: z.string(), opis: z.string() })).default([]),
       faqKategoria: z.string().optional(), // dociąga wpisy FAQ o tej kategorii
       powiazaneUslugi: z.array(reference('uslugi')).default([]),
       cta: z.object({ tekst: z.string(), href: z.string() }).optional(),

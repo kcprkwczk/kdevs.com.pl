@@ -8,7 +8,8 @@ const problemy = [
   },
   {
     bol: 'W Google widać konkurencję, nie Ciebie',
-    skutek: 'Strona jest stara albo nie ma jej wcale, więc klienci trafiają do kogoś wyżej na liście.',
+    skutek:
+      'Strona jest stara albo nie ma jej wcale, więc klienci trafiają do kogoś wyżej na liście.',
   },
   {
     bol: 'Firma trzyma się na jednym arkuszu',
@@ -31,19 +32,17 @@ const problemy = [
     </p>
 
     <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-      {
-        problemy.map((p) => (
-          <div class="border-t border-border pt-4">
-            <div class="flex items-start gap-3">
-              <span class="mt-1.5 h-px w-6 shrink-0 bg-accent" />
-              <div>
-                <h3 class="font-display text-lg font-semibold text-ink">{p.bol}</h3>
-                <p class="mt-1.5 text-ink-soft">{p.skutek}</p>
-              </div>
+      {problemy.map((p) => (
+        <div class="border-t border-border pt-4">
+          <div class="flex items-start gap-3">
+            <span class="mt-1.5 h-px w-6 shrink-0 bg-accent" />
+            <div>
+              <h3 class="font-display text-lg font-semibold text-ink">{p.bol}</h3>
+              <p class="mt-1.5 text-ink-soft">{p.skutek}</p>
             </div>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </Container>
 </section>

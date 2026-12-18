@@ -78,11 +78,9 @@ const schematy = [organizacja(), stronaWww(), ...jsonLd];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={obrazOG} />
 
-    {
-      schematy.map((s) => (
-        <script type="application/ld+json" set:html={JSON.stringify(s)} />
-      ))
-    }
+    {schematy.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
 
     <ClientRouter />
   </head>

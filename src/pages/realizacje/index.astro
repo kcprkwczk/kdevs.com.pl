@@ -26,46 +26,42 @@ const typLabel: Record<string, string> = {
 >
   <section>
     <Container class="py-14 sm:py-20">
-      <h1
-        class="font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink"
-      >
+      <h1 class="font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink">
         Realizacje i koncepty
       </h1>
       <p class="mt-4 max-w-[60ch] text-lg text-ink-soft">
-        Zaczynam uczciwie, od konceptów. To pomysły pokazujące, jak rozwiązuję typowe problemy małych
-        firm. Prawdziwe wdrożenia będą tu dopisywane. Nie udaję cudzych projektów za swoje.
+        Zaczynam uczciwie, od konceptów. To pomysły pokazujące, jak rozwiązuję typowe problemy
+        małych firm. Prawdziwe wdrożenia będą tu dopisywane. Nie udaję cudzych projektów za swoje.
       </p>
 
       <div class="mt-10 grid gap-5 md:grid-cols-3">
-        {
-          realizacje.map((r) => (
-            <a
-              href={`/realizacje/${r.id}`}
-              class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+        {realizacje.map((r) => (
+          <a
+            href={`/realizacje/${r.id}`}
+            class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+          >
+            <div
+              class="flex h-28 items-end p-4"
+              style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
             >
-              <div
-                class="flex h-28 items-end p-4"
-                style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
-              >
-                <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
-                  {typLabel[r.data.typ]}
-                </span>
+              <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
+                {typLabel[r.data.typ]}
+              </span>
+            </div>
+            <div class="flex grow flex-col p-5">
+              <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
+              <h2 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h2>
+              {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {r.data.uslugi.map((u) => (
+                  <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">
+                    {uslugaLabel[u] ?? u}
+                  </span>
+                ))}
               </div>
-              <div class="flex grow flex-col p-5">
-                <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
-                <h2 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h2>
-                {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
-                <div class="mt-4 flex flex-wrap gap-1.5">
-                  {r.data.uslugi.map((u) => (
-                    <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">
-                      {uslugaLabel[u] ?? u}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </a>
-          ))
-        }
+            </div>
+          </a>
+        ))}
       </div>
 
       <div class="mt-12 rounded-card border border-border bg-muted p-8 text-center">
@@ -74,7 +70,9 @@ const typLabel: Record<string, string> = {
           Opowiedz, jak dziś to wygląda. Powiem wprost, czy i jak mogę pomóc.
         </p>
         <div class="mt-5">
-          <Button href="/kontakt" variant="primary">Bezpłatna rozmowa</Button>
+          <Button href="/kontakt" variant="primary">
+            Bezpłatna rozmowa
+          </Button>
         </div>
       </div>
     </Container>

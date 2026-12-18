@@ -18,15 +18,11 @@ const dataAktualizacji = new Date().toLocaleDateString('pl-PL', {
 >
   <section>
     <Container class="py-14 sm:py-16">
-      <h1
-        class="font-display text-[clamp(2rem,4.2vw,2.8rem)] font-bold tracking-tight text-ink"
-      >
+      <h1 class="font-display text-[clamp(2rem,4.2vw,2.8rem)] font-bold tracking-tight text-ink">
         Polityka prywatności
       </h1>
 
-      <div
-        class="mt-8 max-w-[70ch] space-y-6 text-ink-soft [&_a]:text-accent-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink"
-      >
+      <div class="mt-8 max-w-[70ch] space-y-6 text-ink-soft [&_a]:text-accent-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
         <p class="rounded-card border border-border bg-muted p-4 text-sm">
           To uproszczony szablon zgodny z RODO. Przed publikacją warto, aby przejrzał go prawnik i
           uzupełnił dane oznaczone jako „do uzupełnienia”.
@@ -41,8 +37,8 @@ const dataAktualizacji = new Date().toLocaleDateString('pl-PL', {
               {' '}
               Adres: {company.adres.ulica}, {company.adres.kodPocztowy} {company.adres.miasto}.
             </span>
-          )}
-          {' '}Kontakt w sprawie danych: <a href={`mailto:${company.email}`}>{company.email}</a>.
+          )}{' '}
+          Kontakt w sprawie danych: <a href={`mailto:${company.email}`}>{company.email}</a>.
         </p>
 
         <h2>Jakie dane zbieram i w jakim celu</h2>

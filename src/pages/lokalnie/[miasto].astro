@@ -33,24 +33,24 @@ const uslugi = [
   <section>
     <Container class="py-14 sm:py-16">
       <p class="text-sm font-medium text-accent-strong">{d.region}</p>
-      <h1
-        class="mt-2 max-w-[22ch] font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink"
-      >
+      <h1 class="mt-2 max-w-[22ch] font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink">
         {d.title}
       </h1>
       <p class="mt-4 max-w-[58ch] text-lg text-ink-soft">{d.opis}</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <Button href="/kontakt" variant="primary" size="lg">Bezpłatna rozmowa</Button>
-        <Button href="/realizacje" variant="secondary" size="lg">Zobacz koncepty</Button>
+        <Button href="/kontakt" variant="primary" size="lg">
+          Bezpłatna rozmowa
+        </Button>
+        <Button href="/realizacje" variant="secondary" size="lg">
+          Zobacz koncepty
+        </Button>
       </div>
     </Container>
   </section>
 
   <section>
     <Container class="pb-6">
-      <div
-        class="prose prose-lg max-w-[68ch] prose-headings:font-display prose-headings:tracking-tight prose-headings:text-ink prose-p:text-ink-soft prose-li:text-ink-soft prose-strong:text-ink prose-a:text-accent-strong"
-      >
+      <div class="prose prose-lg max-w-[68ch] prose-headings:font-display prose-headings:tracking-tight prose-headings:text-ink prose-p:text-ink-soft prose-li:text-ink-soft prose-strong:text-ink prose-a:text-accent-strong">
         <Content />
       </div>
     </Container>
@@ -60,24 +60,18 @@ const uslugi = [
     <Container class="py-12 sm:py-14">
       <h2 class="font-display text-xl font-bold text-ink">Usługi dla firm z {d.miasto}</h2>
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        {
-          uslugi.map((u) => (
-            <a
-              href={u.href}
-              class="rounded-card border border-border bg-surface p-5 font-display font-semibold text-ink transition-colors hover:border-accent hover:text-accent-strong"
-            >
-              {u.label}
-            </a>
-          ))
-        }
+        {uslugi.map((u) => (
+          <a
+            href={u.href}
+            class="rounded-card border border-border bg-surface p-5 font-display font-semibold text-ink transition-colors hover:border-accent hover:text-accent-strong"
+          >
+            {u.label}
+          </a>
+        ))}
       </div>
-      {
-        d.obszar.length > 0 && (
-          <p class="mt-6 text-sm text-ink-faint">
-            Obsługuję też okolice: {d.obszar.join(' · ')}.
-          </p>
-        )
-      }
+      {d.obszar.length > 0 && (
+        <p class="mt-6 text-sm text-ink-faint">Obsługuję też okolice: {d.obszar.join(' · ')}.</p>
+      )}
     </Container>
   </section>
 </StronaLayout>

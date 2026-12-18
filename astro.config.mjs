@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import node from '@astrojs/node';
 
 const fontsource = fontProviders.fontsource();
 
@@ -10,13 +12,9 @@ const fontsource = fontProviders.fontsource();
 // https://astro.build/config
 export default defineConfig({
   site: 'https://kdevs.com.pl',
-  integrations: [
-    mdx(),
-    sitemap({
-      // Strony /styleguide/* są tymczasowe (wybór kierunku designu) — poza mapą strony.
-      filter: (page) => !page.includes('/styleguide'),
-    }),
-  ],
+  // Statyczny output. Tylko /api/contact jest renderowane na żądanie (prerender = false).
+  adapter: node({ mode: 'standalone' }),
+  integrations: [mdx(), react(), sitemap()],
   image: {
     // Tailwind v4 używa @layer (niższa specyficzność). Astro domyślnie dodaje
     // style obrazów przez :where(), które wygrywają z Tailwindem — wyłączamy je.

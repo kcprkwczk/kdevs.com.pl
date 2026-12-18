@@ -17,12 +17,12 @@ export const company = {
   regon: '[[DO UZUPEŁNIENIA: REGON (opcjonalnie)]]',
 
   // Kontakt
-  email: '[[DO UZUPEŁNIENIA: adres e-mail kontaktowy]]',
+  email: 'kacper@kawczak.pl',
   // Adres, na który mają trafiać zgłoszenia z formularza (jeśli inny niż powyższy).
-  emailFormularza: '[[DO UZUPEŁNIENIA: e-mail odbiorcy formularza]]',
-  telefon: '[[DO UZUPEŁNIENIA: telefon w formacie do wyświetlenia, np. "+48 600 000 000"]]',
+  emailFormularza: 'kacper@kawczak.pl',
+  telefon: '+48 504 011 965',
   // Wersja do atrybutu href="tel:" — same cyfry z prefiksem kraju, bez spacji.
-  telefonHref: '[[DO UZUPEŁNIENIA: +48600000000]]',
+  telefonHref: '+48504011965',
 
   // Adres / siedziba
   adres: {

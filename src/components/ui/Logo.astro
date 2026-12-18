@@ -11,17 +11,28 @@ const wordColor = tone === 'light' ? 'text-white' : 'text-ink';
 <a
   href="/"
   class:list={[
-    'inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight',
+    'inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight',
     wordColor,
     cls,
   ]}
   aria-label="KDevs, strona główna"
 >
-  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" class="shrink-0">
-    <rect width="26" height="26" rx="7" fill="#1540c8"></rect>
-    <circle cx="8" cy="13" r="2.5" fill="#ffffff"></circle>
-    <circle cx="18" cy="13" r="2.5" fill="#9db9ff"></circle>
-    <path d="M10.5 13 H15.5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"></path>
+  {/* Marka: litera K zbudowana jak węzeł automatyzacji z dwoma odnogami-wyjściami */}
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" class="shrink-0">
+    <rect width="30" height="30" rx="8" fill="#1540c8"></rect>
+    <g
+      stroke="#ffffff"
+      stroke-width="2.3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    >
+      <path d="M10 8 V22"></path>
+      <path d="M10 15 L19.5 8"></path>
+      <path d="M10 15 L19.5 22"></path>
+    </g>
+    <circle cx="19.5" cy="8" r="2.2" fill="#9db9ff"></circle>
+    <circle cx="19.5" cy="22" r="2.2" fill="#9db9ff"></circle>
   </svg>
   <span>KDevs</span>
 </a>

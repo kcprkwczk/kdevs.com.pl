@@ -1,0 +1,97 @@
+---
+import StronaLayout from '../layouts/StronaLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { company } from '../config/company';
+
+const ready = (v: string) => !v.startsWith('[[');
+const administrator = ready(company.nazwaPrawna) ? company.nazwaPrawna : company.marka;
+const dataAktualizacji = new Date().toLocaleDateString('pl-PL', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<StronaLayout
+  title="Polityka prywatności"
+  description="Jak KDevs przetwarza dane osobowe przesłane przez formularz kontaktowy. Zgodnie z RODO."
+>
+  <section>
+    <Container class="py-14 sm:py-16">
+      <h1
+        class="font-display text-[clamp(2rem,4.2vw,2.8rem)] font-bold tracking-tight text-ink"
+      >
+        Polityka prywatności
+      </h1>
+
+      <div
+        class="mt-8 max-w-[70ch] space-y-6 text-ink-soft [&_a]:text-accent-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink"
+      >
+        <p class="rounded-card border border-border bg-muted p-4 text-sm">
+          To uproszczony szablon zgodny z RODO. Przed publikacją warto, aby przejrzał go prawnik i
+          uzupełnił dane oznaczone jako „do uzupełnienia”.
+        </p>
+
+        <h2>Administrator danych</h2>
+        <p>
+          Administratorem Twoich danych jest <strong>{administrator}</strong>.
+          {ready(company.nip) && <span> NIP: {company.nip}.</span>}
+          {ready(company.adres.miasto) && (
+            <span>
+              {' '}
+              Adres: {company.adres.ulica}, {company.adres.kodPocztowy} {company.adres.miasto}.
+            </span>
+          )}
+          {' '}Kontakt w sprawie danych: <a href={`mailto:${company.email}`}>{company.email}</a>.
+        </p>
+
+        <h2>Jakie dane zbieram i w jakim celu</h2>
+        <p>
+          Przez formularz kontaktowy przetwarzam dane, które sam podajesz: imię, adres e-mail,
+          opcjonalnie numer telefonu oraz treść wiadomości. Używam ich wyłącznie po to, aby
+          odpowiedzieć na Twoje zapytanie i omówić ewentualną współpracę.
+        </p>
+
+        <h2>Podstawa prawna</h2>
+        <p>
+          Podstawą jest Twoja zgoda oraz mój prawnie uzasadniony interes, czyli odpowiedź na
+          przesłane zapytanie (art. 6 ust. 1 lit. a oraz f RODO).
+        </p>
+
+        <h2>Jak długo przechowuję dane</h2>
+        <p>
+          Dane z korespondencji przechowuję tak długo, jak to potrzebne do obsługi zapytania i
+          ewentualnej współpracy, a potem je usuwam. Możesz w każdej chwili poprosić o ich
+          wcześniejsze usunięcie.
+        </p>
+
+        <h2>Komu przekazuję dane</h2>
+        <p>
+          Dane mogą trafić do zaufanych dostawców, z których korzystam, aby prowadzić działalność,
+          czyli do dostawcy serwera oraz usługi poczty e-mail. Nie sprzedaję Twoich danych i nie
+          przekazuję ich do celów marketingowych.
+        </p>
+
+        <h2>Analityka i pliki cookie</h2>
+        <p>
+          Do statystyk odwiedzin używam narzędzia Umami, które nie zapisuje plików cookie ani danych
+          pozwalających Cię zidentyfikować. Dlatego strona nie wyświetla baneru zgody na cookie.
+        </p>
+
+        <h2>Twoje prawa</h2>
+        <p>Masz prawo do:</p>
+        <ul class="space-y-1">
+          <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+          <li>sprostowania i usunięcia danych,</li>
+          <li>ograniczenia lub sprzeciwu wobec przetwarzania,</li>
+          <li>wycofania zgody w dowolnym momencie,</li>
+          <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</li>
+        </ul>
+
+        <p class="text-sm text-ink-faint">
+          Dokument ma charakter informacyjny. Ostatnia aktualizacja: {dataAktualizacji}.
+        </p>
+      </div>
+    </Container>
+  </section>
+</StronaLayout>

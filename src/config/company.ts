@@ -33,7 +33,7 @@ export const company = {
   },
 
   // Obszar działania (dla LocalBusiness / areaServed)
-  obszarDzialania: ['Śląsk', 'Małopolska', 'Katowice', 'Oświęcim'],
+  obszarDzialania: ['Śląsk', 'Małopolska', 'Katowice', 'Kraków'],
 
   // Umawianie rozmowy (np. cal.com / Calendly) — opcjonalne
   kalendarz: '[[DO UZUPEŁNIENIA: link do kalendarza rozmów (opcjonalnie)]]',

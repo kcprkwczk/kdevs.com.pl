@@ -5,34 +5,18 @@ interface Props {
   tone?: 'dark' | 'light';
 }
 const { class: cls = '', tone = 'dark' } = Astro.props;
-const wordColor = tone === 'light' ? 'text-white' : 'text-ink';
+const devsColor = tone === 'light' ? 'text-white' : 'text-ink';
+const akcent = tone === 'light' ? '#5e8bff' : '#1f5eff';
 ---
 
 <a
   href="/"
-  class:list={[
-    'inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight',
-    wordColor,
-    cls,
-  ]}
+  class:list={['inline-flex items-center font-display text-lg font-bold tracking-tight', cls]}
   aria-label="KDevs, strona główna"
 >
-  {/* Marka: litera K zbudowana jak węzeł automatyzacji z dwoma odnogami-wyjściami */}
-  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" class="shrink-0">
-    <rect width="30" height="30" rx="8" fill="#1540c8"></rect>
-    <g
-      stroke="#ffffff"
-      stroke-width="2.3"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      fill="none"
+  <span aria-hidden="true">
+    <span style={`color:${akcent}`}>K</span><span class={devsColor}>Devs</span><span
+      style={`color:${akcent}`}>.</span
     >
-      <path d="M10 8 V22"></path>
-      <path d="M10 15 L19.5 8"></path>
-      <path d="M10 15 L19.5 22"></path>
-    </g>
-    <circle cx="19.5" cy="8" r="2.2" fill="#9db9ff"></circle>
-    <circle cx="19.5" cy="22" r="2.2" fill="#9db9ff"></circle>
-  </svg>
-  <span>KDevs</span>
+  </span>
 </a>

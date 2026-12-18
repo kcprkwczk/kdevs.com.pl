@@ -7,11 +7,18 @@ import { site } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
-  /** Jeśli true, tytuł jest użyty dosłownie (bez szablonu „%s — KDevs”). */
+  /** Jeśli true, tytuł jest użyty dosłownie (bez szablonu „%s | KDevs”). */
   dokladnyTytul?: boolean;
+  /** Jeśli true, strona nie jest indeksowana przez wyszukiwarki. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, dokladnyTytul = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  dokladnyTytul = false,
+  noindex = false,
+} = Astro.props;
 
 const pelnyTytul = !title
   ? site.titleDefault
@@ -35,6 +42,7 @@ const pelnyTytul = !title
 
     <title>{pelnyTytul}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <ClientRouter />
     <!-- Pełny komponent <SEO> (OG, JSON-LD, canonical) dołączany na etapie SEO. -->

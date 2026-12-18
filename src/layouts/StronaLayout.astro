@@ -7,11 +7,12 @@ interface Props {
   title?: string;
   description?: string;
   dokladnyTytul?: boolean;
+  noindex?: boolean;
 }
-const { title, description, dokladnyTytul } = Astro.props;
+const { title, description, dokladnyTytul, noindex } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} dokladnyTytul={dokladnyTytul}>
+<BaseLayout title={title} description={description} dokladnyTytul={dokladnyTytul} noindex={noindex}>
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-btn focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"

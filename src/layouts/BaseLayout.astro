@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Jeśli true, tytuł jest użyty dosłownie (bez szablonu "%s — KDevs"). */
+  dokladnyTytul?: boolean;
+}
+
+const { title, description = site.description, dokladnyTytul = false } = Astro.props;
+
+const pelnyTytul = !title
+  ? site.titleDefault
+  : dokladnyTytul
+    ? title
+    : site.titleTemplate.replace('%s', title);
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{pelnyTytul}</title>
+    <meta name="description" content={description} />
+    <ClientRouter />
+    <!-- Pełny komponent <SEO> (OG, JSON-LD, canonical) dołączany na etapie SEO. -->
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

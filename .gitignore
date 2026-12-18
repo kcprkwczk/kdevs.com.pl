@@ -1,0 +1,29 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+*-debug.log*
+logs/
+
+# environment variables (NIGDY nie commituj sekretów)
+.env
+.env.*
+!.env.example
+
+# Lighthouse CI
+.lighthouseci/
+
+# narzędzia / cache
+.astro-og-canvas/
+
+# macOS
+.DS_Store
+
+# edytory
+.idea/
+*.swp

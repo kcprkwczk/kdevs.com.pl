@@ -53,6 +53,7 @@ const uslugi = defineCollection({
       powiazaneUslugi: z.array(reference('uslugi')).default([]),
       cta: z.object({ tekst: z.string(), href: z.string() }).optional(),
       cover: image().optional(),
+      coverAlt: z.string().optional(),
       seo,
       draft: z.boolean().default(false),
     }),

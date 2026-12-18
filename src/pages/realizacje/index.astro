@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import StronaLayout from '../../layouts/StronaLayout.astro';
 import Container from '../../components/ui/Container.astro';
 import Button from '../../components/ui/Button.astro';
@@ -14,44 +15,59 @@ const uslugaLabel: Record<string, string> = {
   automatyzacje: 'Automatyzacje',
 };
 const typLabel: Record<string, string> = {
-  demo: 'Demo',
+  demo: 'Projekt pokazowy',
   koncept: 'Koncept',
-  'case-study': 'Realizacja',
+  'case-study': 'Wdrożenie',
 };
 ---
 
 <StronaLayout
   title="Realizacje"
-  description="Koncepty i realizacje KDevs. Na start pomysły pokazujące, co da się zrobić dla małych firm. Prawdziwe wdrożenia są dopisywane na bieżąco."
+  description="Projekty i wdrożenia KDevs. Wdrożenia na żywo i projekty pokazowe, które pokazują, jak rozwiązuję problemy małych firm."
 >
   <section>
     <Container class="py-14 sm:py-20">
       <h1 class="font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink">
-        Realizacje i koncepty
+        Realizacje i projekty
       </h1>
-      <p class="mt-4 max-w-[60ch] text-lg text-ink-soft">
-        Zaczynam uczciwie, od konceptów. To pomysły pokazujące, jak rozwiązuję typowe problemy
-        małych firm. Prawdziwe wdrożenia będą tu dopisywane. Nie udaję cudzych projektów za swoje.
+      <p class="mt-4 max-w-[62ch] text-lg text-ink-soft">
+        Część to wdrożenia na żywo, jak moja strona kdevs.app. Część to projekty pokazowe, które
+        zbudowałem, żeby na konkretnych przykładach pokazać, co da się zrobić dla małej firmy.
       </p>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {realizacje.map((r) => (
           <a
             href={`/realizacje/${r.id}`}
-            class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+            class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lift"
           >
-            <div
-              class="flex h-28 items-end p-4"
-              style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
-            >
-              <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
-                {typLabel[r.data.typ]}
-              </span>
-            </div>
-            <div class="flex grow flex-col p-5">
-              <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
-              <h2 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h2>
-              {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
+            {r.data.cover && (
+              <div class="aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+                <Image
+                  src={r.data.cover}
+                  alt={r.data.coverAlt ?? r.data.title}
+                  widths={[500, 1000]}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  class="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+            )}
+            <div class="flex grow flex-col p-6">
+              <div class="flex items-center gap-2">
+                <span
+                  class:list={[
+                    'rounded-pill px-2.5 py-1 text-xs font-semibold',
+                    r.data.typ === 'case-study'
+                      ? 'bg-accent-soft text-accent-strong'
+                      : 'bg-muted text-ink-soft',
+                  ]}
+                >
+                  {typLabel[r.data.typ]}
+                </span>
+                <span class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</span>
+              </div>
+              <h2 class="mt-2 font-display text-xl font-bold text-ink">{r.data.title}</h2>
+              <p class="mt-2 grow text-ink-soft">{r.data.opis}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {r.data.uslugi.map((u) => (
                   <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">

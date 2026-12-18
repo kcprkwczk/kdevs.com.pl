@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 
@@ -12,24 +13,23 @@ const uslugaLabel: Record<string, string> = {
   aplikacje: 'Aplikacje',
   automatyzacje: 'Automatyzacje',
 };
-
 const typLabel: Record<string, string> = {
-  demo: 'Demo',
+  demo: 'Projekt pokazowy',
   koncept: 'Koncept',
-  'case-study': 'Realizacja',
+  'case-study': 'Wdrożenie',
 };
 ---
 
 <section>
   <Container class="py-16 sm:py-20">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-      <div class="max-w-[54ch]">
+      <div class="max-w-[56ch]">
         <h2 class="font-display text-[clamp(1.7rem,3.4vw,2.3rem)] font-bold tracking-tight text-ink">
-          Realizacje i koncepty
+          Realizacje i projekty
         </h2>
         <p class="mt-3 text-ink-soft">
-          Startuję z konceptami, czyli pomysłami pokazującymi, co da się zrobić. Prawdziwe wdrożenia
-          będą tu dopisywane. Nie udaję cudzych projektów za swoje.
+          Część to wdrożenia na żywo, jak moja strona kdevs.app. Część to projekty pokazowe, które
+          zbudowałem, żeby pokazać, jak rozwiązuję typowe problemy małych firm.
         </p>
       </div>
       <Button href="/realizacje" variant="ghost" class="shrink-0">
@@ -37,23 +37,38 @@ const typLabel: Record<string, string> = {
       </Button>
     </div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
       {realizacje.map((r) => (
         <a
           href={`/realizacje/${r.id}`}
-          class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+          class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lift"
         >
-          <div
-            class="relative flex h-28 items-end p-4"
-            style="background-color:var(--color-accent-soft);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:18px 18px;"
-          >
-            <span class="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-accent-strong ring-1 ring-border">
-              {typLabel[r.data.typ]}
-            </span>
-          </div>
+          {r.data.cover && (
+            <div class="aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+              <Image
+                src={r.data.cover}
+                alt={r.data.coverAlt ?? r.data.title}
+                widths={[400, 780]}
+                sizes="(max-width: 768px) 100vw, 380px"
+                class="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
+          )}
           <div class="flex grow flex-col p-5">
-            <p class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</p>
-            <h3 class="mt-1.5 font-display text-lg font-bold text-ink">{r.data.title}</h3>
+            <div class="flex items-center gap-2">
+              <span
+                class:list={[
+                  'rounded-pill px-2.5 py-1 text-xs font-semibold',
+                  r.data.typ === 'case-study'
+                    ? 'bg-accent-soft text-accent-strong'
+                    : 'bg-muted text-ink-soft',
+                ]}
+              >
+                {typLabel[r.data.typ]}
+              </span>
+              <span class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</span>
+            </div>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink">{r.data.title}</h3>
             {r.data.efekt && <p class="mt-2 grow text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
             <div class="mt-4 flex flex-wrap gap-1.5">
               {r.data.uslugi.map((u) => (

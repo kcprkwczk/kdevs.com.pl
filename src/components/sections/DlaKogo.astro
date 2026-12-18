@@ -1,0 +1,76 @@
+---
+import Container from '../ui/Container.astro';
+
+// Proste ikony liniowe (bez emoji).
+const branze = [
+  {
+    nazwa: 'Warsztaty i serwisy',
+    opis: 'Zapisy online i przypomnienia zamiast telefonu dzwoniącego cały dzień.',
+    ico: '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-.6-.6-2.1z"/>',
+  },
+  {
+    nazwa: 'Gabinety i salony',
+    opis: 'Prezentacja usług i wygodny kontakt, żeby klient umówił się bez dzwonienia.',
+    ico: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7 20 18M8 17 20 6"/>',
+  },
+  {
+    nazwa: 'Biura i księgowość',
+    opis: 'Automatyczne wyceny, faktury i raporty na podstawie danych, które już masz.',
+    ico: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+  },
+  {
+    nazwa: 'Szkoły i korepetycje',
+    opis: 'Grafik, zapisy i jasna oferta, które odciążają sekretariat.',
+    ico: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c0 1 2.2 2 5 2s5-1 5-2v-5"/>',
+  },
+  {
+    nazwa: 'Budowlanka i rzemiosło',
+    opis: 'Portfolio realizacji i formularz wyceny, żeby zapytania spływały same.',
+    ico: '<path d="M14 4l6 6-3 3-6-6zM11 7 4 14v6h6l7-7"/>',
+  },
+  {
+    nazwa: 'Małe sklepy i e-commerce',
+    opis: 'Zamówienia z wielu kanałów w jednym panelu, bez przeklikiwania zakładek.',
+    ico: '<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+  },
+];
+---
+
+<section>
+  <Container class="py-16 sm:py-20">
+    <div class="max-w-[52ch]">
+      <h2 class="font-display text-[clamp(1.7rem,3.4vw,2.3rem)] font-bold tracking-tight text-ink">
+        Dla kogo pracuję
+      </h2>
+      <p class="mt-3 text-ink-soft">
+        Najczęściej pomagam mniejszym firmom usługowym i handlowym. Jeśli Twojej branży tu nie ma,
+        to nie problem. Napisz, a powiem wprost, czy mogę pomóc.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {branze.map((b) => (
+        <div class="flex gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-[12px] bg-accent-soft text-accent-strong">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={b.ico}
+            />
+          </span>
+          <div>
+            <h3 class="font-display font-semibold text-ink">{b.nazwa}</h3>
+            <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{b.opis}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

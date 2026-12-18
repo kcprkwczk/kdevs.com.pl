@@ -2,6 +2,7 @@
 import StronaLayout from '../layouts/StronaLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Problemy from '../components/sections/Problemy.astro';
+import DlaKogo from '../components/sections/DlaKogo.astro';
 import Uslugi from '../components/sections/Uslugi.astro';
 import Proces from '../components/sections/Proces.astro';
 import RealizacjeTeaser from '../components/sections/RealizacjeTeaser.astro';
@@ -22,6 +23,7 @@ const jsonLd = [faqPage(faqItems)];
 <StronaLayout jsonLd={jsonLd}>
   <Hero />
   <Problemy />
+  <DlaKogo />
   <Uslugi />
   <Proces />
   <RealizacjeTeaser />

@@ -4,6 +4,7 @@ import StronaLayout from '../layouts/StronaLayout.astro';
 import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
+import { Image } from 'astro:assets';
 import { proces } from '../config/proces';
 import { serwis, faqPage, okruszki } from '../lib/schema';
 
@@ -70,6 +71,22 @@ const jsonLd = [
       </div>
     </Container>
   </section>
+
+  {d.cover && (
+    <section>
+      <Container class="pb-2">
+        <div class="overflow-hidden rounded-card border border-border bg-muted shadow-soft">
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? d.title}
+            widths={[700, 1100, 1440]}
+            sizes="(max-width: 1152px) 100vw, 1100px"
+            class="w-full"
+          />
+        </div>
+      </Container>
+    </section>
+  )}
 
   {/* Problem + rozwiązanie */}
   {(d.problem || d.rozwiazanie) && (

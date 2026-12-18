@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import StronaLayout from '../../layouts/StronaLayout.astro';
 import Container from '../../components/ui/Container.astro';
+import { Image } from 'astro:assets';
 import Button from '../../components/ui/Button.astro';
 import { okruszki } from '../../lib/schema';
 
@@ -65,8 +66,31 @@ const jsonLd = [
         {d.title}
       </h1>
       <p class="mt-4 max-w-[56ch] text-lg text-ink-soft">{d.opis}</p>
+      {d.linkZewnetrzny && (
+        <div class="mt-6">
+          <Button href={d.linkZewnetrzny} variant="primary">
+            Zobacz na żywo
+          </Button>
+        </div>
+      )}
     </Container>
   </section>
+
+  {d.cover && (
+    <section>
+      <Container class="pb-4">
+        <div class="overflow-hidden rounded-card border border-border bg-muted shadow-soft">
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? d.title}
+            widths={[700, 1100, 1440]}
+            sizes="(max-width: 1152px) 100vw, 1100px"
+            class="w-full"
+          />
+        </div>
+      </Container>
+    </section>
+  )}
 
   {bloki.length > 0 && (
     <section class="bg-muted">

@@ -3,6 +3,8 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../config/site';
+import { organizacja, stronaWww } from '../lib/schema';
+import { ogImagePath } from '../lib/og';
 
 interface Props {
   title?: string;
@@ -11,6 +13,12 @@ interface Props {
   dokladnyTytul?: boolean;
   /** Jeśli true, strona nie jest indeksowana przez wyszukiwarki. */
   noindex?: boolean;
+  /** Ścieżka do obrazka OG (względna). */
+  ogImage?: string;
+  /** Typ OG: website (domyślnie) lub article (wpisy). */
+  ogType?: 'website' | 'article';
+  /** Dodatkowe bloki JSON-LD specyficzne dla strony. */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -18,6 +26,9 @@ const {
   description = site.description,
   dokladnyTytul = false,
   noindex = false,
+  ogImage,
+  ogType = 'website',
+  jsonLd = [],
 } = Astro.props;
 
 const pelnyTytul = !title
@@ -25,6 +36,11 @@ const pelnyTytul = !title
   : dokladnyTytul
     ? title
     : site.titleTemplate.replace('%s', title);
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const obrazOG = new URL(ogImage ?? ogImagePath(Astro.url.pathname), site.url).href;
+
+const schematy = [organizacja(), stronaWww(), ...jsonLd];
 ---
 
 <!doctype html>
@@ -43,9 +59,32 @@ const pelnyTytul = !title
     <title>{pelnyTytul}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+
+    {/* Open Graph */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pelnyTytul} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={obrazOG} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pelnyTytul} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={obrazOG} />
+
+    {
+      schematy.map((s) => (
+        <script type="application/ld+json" set:html={JSON.stringify(s)} />
+      ))
+    }
 
     <ClientRouter />
-    <!-- Pełny komponent <SEO> (OG, JSON-LD, canonical) dołączany na etapie SEO. -->
   </head>
   <body>
     <slot />

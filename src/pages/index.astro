@@ -8,9 +8,18 @@ import RealizacjeTeaser from '../components/sections/RealizacjeTeaser.astro';
 import OMnie from '../components/sections/OMnie.astro';
 import Faq from '../components/sections/Faq.astro';
 import CtaFormularz from '../components/sections/CtaFormularz.astro';
+import { getCollection } from 'astro:content';
+import { faqPage } from '../lib/schema';
+
+const faqItems = (
+  await getCollection('faq', ({ data }) => !data.draft && data.kategoria === 'ogolne')
+)
+  .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
+  .map((f) => ({ pytanie: f.data.pytanie, odpowiedz: f.data.odpowiedz }));
+const jsonLd = [faqPage(faqItems)];
 ---
 
-<StronaLayout>
+<StronaLayout jsonLd={jsonLd}>
   <Hero />
   <Problemy />
   <Uslugi />

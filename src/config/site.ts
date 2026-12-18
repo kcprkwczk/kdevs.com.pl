@@ -14,7 +14,7 @@ export const site = {
 
   // Domyślny meta description (nadpisywany per strona).
   description:
-    'Strony internetowe, aplikacje i automatyzacje, które przynoszą klientów i oszczędzają czas. Jedna osoba od początku do końca, bez pośredników. Zdalnie w całej Polsce.',
+    'Strony internetowe, aplikacje i automatyzacje, które przynoszą klientów i oszczędzają czas. Jedna osoba, bez pośredników, zdalnie w całej Polsce.',
 
   // Domyślny obraz OG (generowany na etapie SEO).
   ogImageDefault: '/open-graph/default.png',

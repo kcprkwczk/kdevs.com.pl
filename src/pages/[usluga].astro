@@ -5,6 +5,7 @@ import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
 import { proces } from '../config/proces';
+import { serwis, faqPage, okruszki } from '../lib/schema';
 
 export async function getStaticPaths() {
   const uslugi = await getCollection('uslugi', ({ data }) => !data.draft);
@@ -22,9 +23,15 @@ const faqItems = d.faqKategoria
   : [];
 
 const cta = d.cta ?? { tekst: 'Bezpłatna rozmowa', href: '/kontakt' };
+
+const jsonLd = [
+  serwis({ nazwa: d.title, opis: d.opis, cenaOd: d.cenaOd, sciezka: `/${entry.id}` }),
+  okruszki([{ nazwa: 'Start', sciezka: '/' }, { nazwa: d.title }]),
+  ...(faqItems.length ? [faqPage(faqItems)] : []),
+];
 ---
 
-<StronaLayout title={d.title} description={d.opis}>
+<StronaLayout title={d.title} description={d.opis} jsonLd={jsonLd}>
   {/* Hero */}
   <section>
     <Container class="py-14 sm:py-20">

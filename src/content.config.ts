@@ -97,7 +97,7 @@ const realizacje = defineCollection({
       rozwiazanie: z.string().optional(),
       efekt: z.string().optional(), // jakościowo, BEZ zmyślonych metryk
       technologie: z.array(z.string()).default([]),
-      linkZewnetrzny: z.string().url().optional(),
+      linkZewnetrzny: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       kolejnosc: z.number().default(99),

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import StronaLayout from '../../layouts/StronaLayout.astro';
 import Container from '../../components/ui/Container.astro';
 import Button from '../../components/ui/Button.astro';
+import { okruszki } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const realizacje = await getCollection('realizacje', ({ data }) => !data.draft);
@@ -29,9 +30,17 @@ const bloki = [
   { label: 'Rozwiązanie', tekst: d.rozwiazanie },
   { label: 'Efekt', tekst: d.efekt },
 ].filter((b) => b.tekst);
+
+const jsonLd = [
+  okruszki([
+    { nazwa: 'Start', sciezka: '/' },
+    { nazwa: 'Realizacje', sciezka: '/realizacje' },
+    { nazwa: d.title },
+  ]),
+];
 ---
 
-<StronaLayout title={d.title} description={d.opis}>
+<StronaLayout title={d.title} description={d.opis} jsonLd={jsonLd}>
   <section>
     <Container class="py-14 sm:py-16">
       <nav class="mb-6 text-sm text-ink-faint" aria-label="Okruszki">

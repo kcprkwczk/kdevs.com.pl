@@ -14,7 +14,11 @@ export default defineConfig({
   site: 'https://kdevs.com.pl',
   // Statyczny output. Tylko /api/contact jest renderowane na żądanie (prerender = false).
   adapter: node({ mode: 'standalone' }),
-  integrations: [mdx(), react(), sitemap()],
+  integrations: [
+    mdx(),
+    react(),
+    sitemap({ filter: (page) => !page.includes('/open-graph') }),
+  ],
   image: {
     // Tailwind v4 używa @layer (niższa specyficzność). Astro domyślnie dodaje
     // style obrazów przez :where(), które wygrywają z Tailwindem — wyłączamy je.

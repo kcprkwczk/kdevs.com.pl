@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import StronaLayout from '../../layouts/StronaLayout.astro';
 import Container from '../../components/ui/Container.astro';
 import Button from '../../components/ui/Button.astro';
+import { site } from '../../config/site';
+import { blogPosting, okruszki } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const wpisy = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -13,11 +15,29 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 
+const sciezka = `/blog/${entry.id}`;
+const jsonLd = [
+  blogPosting({
+    tytul: d.title,
+    opis: d.opis,
+    sciezka,
+    dataPub: d.pubDate,
+    dataMod: d.updatedDate,
+    autor: d.autor,
+    obraz: new URL(site.ogImageDefault, site.url).href,
+  }),
+  okruszki([
+    { nazwa: 'Start', sciezka: '/' },
+    { nazwa: 'Blog', sciezka: '/blog' },
+    { nazwa: d.title },
+  ]),
+];
+
 const dataPL = (date: Date) =>
   date.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<StronaLayout title={d.title} description={d.opis}>
+<StronaLayout title={d.title} description={d.opis} ogType="article" jsonLd={jsonLd}>
   <article>
     <Container class="py-14 sm:py-16">
       <nav class="mb-6 text-sm text-ink-faint" aria-label="Okruszki">

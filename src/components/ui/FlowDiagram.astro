@@ -1,8 +1,9 @@
 ---
 /**
- * Sygnaturowy schemat KDevs: zapytanie klienta → automatyzacja → efekty.
- * Lekki (czysty CSS/SVG), jeden animowany „sygnał” przepływający pipeline'em.
- * Dekoracyjny — ukryty przed czytnikami ekranu (aria-hidden), bo treść jest w copy.
+ * Sygnaturowy schemat KDevs jako proces decyzyjny: zapytanie klienta wpada,
+ * „Automatyzacja" rozpoznaje sprawę i routuje ją do właściwego wyniku.
+ * Lekka animacja (przepływ + kolejne zapalanie wyjść) w czystym SVG/CSS.
+ * Dekoracyjny, ukryty przed czytnikami ekranu (treść jest w copy obok).
  */
 interface Props {
   class?: string;
@@ -10,43 +11,73 @@ interface Props {
 const { class: cls = '' } = Astro.props;
 ---
 
-<div class:list={['flow', cls]} aria-hidden="true">
-  <div class="flow__node flow__node--in">
-    <span class="flow__dot"></span>
-    <div>
-      <strong>Zapytanie klienta</strong>
-      <em>telefon · formularz · wiadomość</em>
-    </div>
-  </div>
+<div class:list={['fd', cls]} aria-hidden="true">
+  <svg viewBox="0 0 560 430" role="img" fill="none">
+    <!-- Połączenia -->
+    <g class="wires">
+      <path class="wire" d="M160 215 H204" />
+      <path class="wire b b1" d="M356 198 C 384 198, 384 60, 404 60" />
+      <path class="wire b b2" d="M356 215 H404" />
+      <path class="wire b b3" d="M356 232 C 384 232, 384 370, 404 370" />
+    </g>
 
-  <div class="flow__arm">
-    <span class="flow__signal"></span>
-  </div>
+    <!-- Węzeł wejściowy -->
+    <g class="node">
+      <rect x="8" y="181" width="152" height="68" rx="12" />
+      <circle class="dot-in" cx="26" cy="207" r="4" />
+      <text class="t" x="40" y="211">
+        Zapytanie klienta
+      </text>
+      <text class="sub" x="40" y="229">
+        telefon · formularz · mail
+      </text>
+    </g>
 
-  <div class="flow__node flow__node--hub">
-    <strong>Automatyzacja KDevs</strong>
-  </div>
+    <!-- Hub / router -->
+    <circle class="pulse" cx="280" cy="215" r="56" />
+    <g class="hub">
+      <rect x="204" y="167" width="152" height="96" rx="14" />
+      <text class="t hub-t" x="280" y="206" text-anchor="middle">
+        Automatyzacja
+      </text>
+      <text class="sub" x="280" y="227" text-anchor="middle">
+        rozpoznaje sprawę
+      </text>
+    </g>
 
-  <div class="flow__arm">
-    <span class="flow__signal flow__signal--d2"></span>
-  </div>
-
-  <div class="flow__outs">
-    <div class="flow__out">
-      <span class="flow__glyph">↩</span>Szybka odpowiedź
-    </div>
-    <div class="flow__out">
-      <span class="flow__glyph">◷</span>Zapis w kalendarzu
-    </div>
-    <div class="flow__out">
-      <span class="flow__glyph">₣</span>Faktura
-    </div>
-  </div>
+    <!-- Wyjścia -->
+    <g class="out o1">
+      <rect x="404" y="33" width="150" height="54" rx="11" />
+      <text class="glyph" x="424" y="66">
+        ↩
+      </text>
+      <text class="label" x="444" y="65">
+        Szybka odpowiedź
+      </text>
+    </g>
+    <g class="out o2">
+      <rect x="404" y="188" width="150" height="54" rx="11" />
+      <text class="glyph" x="424" y="221">
+        ◷
+      </text>
+      <text class="label" x="444" y="220">
+        Zapis w kalendarzu
+      </text>
+    </g>
+    <g class="out o3">
+      <rect x="404" y="343" width="150" height="54" rx="11" />
+      <text class="glyph" x="424" y="376">
+        ₣
+      </text>
+      <text class="label" x="444" y="375">
+        Faktura
+      </text>
+    </g>
+  </svg>
 </div>
 
 <style>
-  .flow {
-    --line: var(--color-accent);
+  .fd {
     background:
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
@@ -54,122 +85,151 @@ const { class: cls = '' } = Astro.props;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 16px;
-    padding: 1.6rem;
+    padding: 1.1rem;
     box-shadow: var(--shadow-soft);
-    display: flex;
-    flex-direction: column;
   }
-  .flow__node {
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.75rem 0.95rem;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-  }
-  .flow__dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    flex: none;
-  }
-  .flow__node strong {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 0.98rem;
-    color: var(--color-ink);
-  }
-  .flow__node em {
-    display: block;
-    font-style: normal;
-    font-size: 0.78rem;
-    color: var(--color-ink-faint);
-  }
-  .flow__node--hub {
-    border-color: var(--color-accent);
-    background: var(--color-accent-soft);
-  }
-  .flow__node--hub strong {
-    color: var(--color-accent-strong);
-    font-weight: 700;
-  }
-  .flow__arm {
-    position: relative;
-    width: 2px;
-    height: 26px;
-    margin: 0 auto;
-    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
-    overflow: hidden;
-  }
-  .flow__arm::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 6px solid var(--color-accent);
-  }
-  /* Przepływający „sygnał” po linii */
-  .flow__signal {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .fd svg {
     width: 100%;
-    height: 10px;
-    background: var(--color-accent);
-    border-radius: 2px;
-    animation: flow-run 2.4s ease-in-out infinite;
+    height: auto;
+    display: block;
   }
-  .flow__signal--d2 {
-    animation-delay: 1.2s;
+
+  .fd text {
+    font-family: var(--font-sans);
   }
-  @keyframes flow-run {
-    0% {
-      transform: translateY(-12px);
-      opacity: 0;
+  .fd .t {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    fill: var(--color-ink);
+  }
+  .fd .hub-t {
+    font-weight: 700;
+    fill: var(--color-accent-strong);
+  }
+  .fd .sub {
+    font-size: 11px;
+    fill: var(--color-ink-faint);
+  }
+
+  /* Węzły */
+  .fd .node rect,
+  .fd .out rect {
+    fill: var(--color-surface);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+  }
+  .fd .hub rect {
+    fill: var(--color-accent-soft);
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+  }
+  .fd .dot-in {
+    fill: var(--color-accent);
+  }
+  .fd .label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--color-ink);
+  }
+  .fd .glyph {
+    font-size: 16px;
+    fill: var(--color-accent-strong);
+  }
+
+  /* Przewody z animowanym przepływem */
+  .fd .wire {
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 5 7;
+    animation: flow 0.9s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -24;
     }
-    35% {
+  }
+
+  /* Pulsujący router */
+  .fd .pulse {
+    fill: var(--color-accent);
+    opacity: 0.12;
+    transform-origin: 280px 215px;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(0.82);
+      opacity: 0.06;
+    }
+    50% {
+      transform: scale(1.04);
+      opacity: 0.16;
+    }
+  }
+
+  /* Routing: gałęzie i wyjścia zapalają się kolejno (efekt decyzji) */
+  .fd .b {
+    opacity: 0.4;
+    animation: route 4.8s ease-in-out infinite;
+  }
+  .fd .out {
+    opacity: 0.55;
+    animation: route-glow 4.8s ease-in-out infinite;
+  }
+  .fd .b1,
+  .fd .o1 {
+    animation-delay: 0s;
+  }
+  .fd .b2,
+  .fd .o2 {
+    animation-delay: 1.6s;
+  }
+  .fd .b3,
+  .fd .o3 {
+    animation-delay: 3.2s;
+  }
+  @keyframes route {
+    0%,
+    4% {
+      opacity: 0.35;
+    }
+    10%,
+    28% {
       opacity: 1;
     }
+    36%,
     100% {
-      transform: translateY(26px);
-      opacity: 0;
+      opacity: 0.35;
     }
   }
-  .flow__outs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
+  @keyframes route-glow {
+    0%,
+    4% {
+      opacity: 0.55;
+      filter: none;
+    }
+    14%,
+    26% {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 55%, transparent));
+    }
+    36%,
+    100% {
+      opacity: 0.55;
+      filter: none;
+    }
   }
-  .flow__out {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.7rem 0.5rem;
-    text-align: center;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-  .flow__glyph {
-    display: block;
-    font-size: 1.15rem;
-    margin-bottom: 0.25rem;
-    color: var(--color-accent-strong);
-  }
+
   @media (prefers-reduced-motion: reduce) {
-    .flow__signal {
+    .fd .wire,
+    .fd .pulse,
+    .fd .b,
+    .fd .out {
       animation: none;
-      opacity: 0;
-    }
-  }
-  @media (max-width: 420px) {
-    .flow__outs {
-      grid-template-columns: 1fr;
+      opacity: 1;
     }
   }
 </style>

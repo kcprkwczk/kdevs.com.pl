@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    image: kdevs-com-pl:latest
+    container_name: kdevs-com-pl
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4321
+    # Nasłuch tylko lokalnie — ruch z zewnątrz obsługuje Caddy (reverse proxy).
+    ports:
+      - '127.0.0.1:4321:4321'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4321/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

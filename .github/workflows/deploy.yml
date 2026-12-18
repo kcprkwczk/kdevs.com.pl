@@ -1,0 +1,40 @@
+# Deploy na VPS — NIEAKTYWNY do czasu postawienia serwera.
+# Po skonfigurowaniu VPS-a i sekretów włącz automatyczny deploy, dodając wyzwalacz:
+#   push:
+#     branches: [main]
+# Na razie uruchamiany tylko ręcznie (workflow_dispatch).
+
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy na VPS przez SSH
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy (SSH)
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/kdevs-com-pl
+            git pull --ff-only
+            # Zachowaj poprzedni obraz na wypadek wycofania.
+            docker tag kdevs-com-pl:latest kdevs-com-pl:previous 2>/dev/null || true
+            docker compose up -d --build
+            # Healthcheck z wycofaniem.
+            sleep 6
+            if ! curl -fsS http://127.0.0.1:4321/ > /dev/null; then
+              echo "Healthcheck nieudany — wycofuję do poprzedniego obrazu."
+              docker tag kdevs-com-pl:previous kdevs-com-pl:latest 2>/dev/null || true
+              docker compose up -d
+              exit 1
+            fi
+            echo "Deploy zakończony sukcesem."

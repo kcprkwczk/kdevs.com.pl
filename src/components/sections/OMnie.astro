@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
+import SchematEyebrow from '../ui/SchematEyebrow.astro';
 import { company } from '../../config/company';
 import kacper from '../../assets/kacper.jpg';
 ---
@@ -21,7 +22,7 @@ import kacper from '../../assets/kacper.jpg';
               src={kacper}
               alt="Kacper Kawczak, założyciel KDevs"
               width={480}
-              height={480}
+              height={600}
               class="h-full w-full object-cover object-top"
             />
           </div>
@@ -29,7 +30,8 @@ import kacper from '../../assets/kacper.jpg';
       </div>
 
       <div class="order-1 md:order-2">
-        <h2 class="font-display text-[clamp(1.7rem,3.4vw,2.3rem)] font-bold tracking-tight text-ink">
+        <SchematEyebrow nr="06" label="Kto za tym stoi" class="mb-3" />
+        <h2 class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-tight text-balance text-ink">
           Kto za tym stoi
         </h2>
         <p class="mt-4 text-lg text-ink-soft">

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
+import SchematEyebrow from '../ui/SchematEyebrow.astro';
 
 const realizacje = (await getCollection('realizacje', ({ data }) => !data.draft))
   .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
@@ -24,12 +25,13 @@ const typLabel: Record<string, string> = {
   <Container class="py-16 sm:py-20">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-[56ch]">
-        <h2 class="font-display text-[clamp(1.7rem,3.4vw,2.3rem)] font-bold tracking-tight text-ink">
+        <SchematEyebrow nr="05" label="Realizacje" class="mb-3" />
+        <h2 class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-tight text-balance text-ink">
           Realizacje i projekty
         </h2>
-        <p class="mt-3 text-ink-soft">
+        <p class="mt-4 leading-[1.7] text-ink-soft text-pretty">
           Rzeczy, które realnie zbudowałem, od własnej strony po platformę AI do analizy klientów.
-          Portfolio rośnie wraz z kolejnymi wdrożeniami.
+          Portfolio rośnie z kolejnymi projektami.
         </p>
       </div>
       <Button href="/realizacje" variant="ghost" class="shrink-0">
@@ -41,7 +43,7 @@ const typLabel: Record<string, string> = {
       {realizacje.map((r) => (
         <a
           href={`/realizacje/${r.id}`}
-          class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lift"
+          class="group flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors hover:border-accent"
         >
           {r.data.cover && (
             <div class="aspect-[16/10] overflow-hidden border-b border-border bg-muted">
@@ -50,20 +52,13 @@ const typLabel: Record<string, string> = {
                 alt={r.data.coverAlt ?? r.data.title}
                 widths={[400, 780]}
                 sizes="(max-width: 768px) 100vw, 380px"
-                class="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.04]"
+                class="h-full w-full object-cover object-left-top"
               />
             </div>
           )}
           <div class="flex grow flex-col p-5">
             <div class="flex items-center gap-2">
-              <span
-                class:list={[
-                  'rounded-pill px-2.5 py-1 text-xs font-semibold',
-                  r.data.typ === 'case-study'
-                    ? 'bg-accent-soft text-accent-strong'
-                    : 'bg-muted text-ink-soft',
-                ]}
-              >
+              <span class="rounded-pill bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft">
                 {typLabel[r.data.typ]}
               </span>
               <span class="text-[0.8rem] font-medium text-ink-faint">{r.data.branza}</span>

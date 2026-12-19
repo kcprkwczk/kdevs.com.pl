@@ -38,7 +38,7 @@ export function organizacja(): Json {
     image: abs('/favicon.svg'),
     logo: abs('/favicon.svg'),
     description: site.description,
-    priceRange: 'od 500 zł',
+    priceRange: 'od 300 zł',
     areaServed: ['Polska', ...company.obszarDzialania],
     sameAs,
     founder: {

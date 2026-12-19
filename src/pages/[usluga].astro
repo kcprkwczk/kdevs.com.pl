@@ -6,6 +6,7 @@ import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
 import { Image } from 'astro:assets';
 import { proces } from '../config/proces';
+import { gwarancje } from '../config/gwarancje';
 import { serwis, faqPage, okruszki } from '../lib/schema';
 
 export async function getStaticPaths() {
@@ -209,6 +210,41 @@ const jsonLd = [
           </li>
         ))}
       </ol>
+    </Container>
+  </section>
+
+  {/* Gwarancje */}
+  <section>
+    <Container class="py-14 sm:py-16">
+      <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+        Tak pracuję, żebyś był spokojny
+      </h2>
+      <p class="mt-3 max-w-[54ch] text-ink-soft">
+        Wydajesz pieniądze u jednej osoby, nie w agencji bez twarzy. Dlatego wszystko ustalamy jasno
+        i na piśmie.
+      </p>
+      <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {gwarancje.map((g) => (
+          <div class="bg-surface p-6">
+            <span class="grid size-10 place-items-center rounded-[10px] bg-accent-soft text-accent-strong">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={g.ico}
+              />
+            </span>
+            <h3 class="mt-4 font-display font-semibold text-ink">{g.tytul}</h3>
+            <p class="mt-1.5 text-[0.95rem] text-ink-soft">{g.opis}</p>
+          </div>
+        ))}
+      </div>
     </Container>
   </section>
 

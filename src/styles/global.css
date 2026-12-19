@@ -44,6 +44,11 @@
   --font-sans: var(--font-plex-sans);
 }
 
+/* Mono tylko do etykiet/numerów schematu — systemowy stack, bez zewnętrznych zasobów (CSP). */
+@theme {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, 'Cascadia Code', Consolas, monospace;
+}
+
 /* ── Baza ──────────────────────────────────────────────────────────────── */
 html {
   -webkit-text-size-adjust: 100%;

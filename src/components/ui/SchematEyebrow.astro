@@ -1,0 +1,17 @@
+---
+/**
+ * Nadtytuł w stylu „rysunku technicznego": numer schematu + etykieta.
+ * Kręgosłup numeracji spinający stronę w dokumentację, nie katalog kart.
+ */
+interface Props {
+  nr: string;
+  label: string;
+  class?: string;
+}
+const { nr, label, class: cls = '' } = Astro.props;
+---
+
+<p class:list={['font-mono text-xs uppercase tracking-[0.14em] text-ink-faint', cls]}>
+  {nr} <span class="text-border">/</span>
+  <span class="text-ink-soft">{label}</span>
+</p>

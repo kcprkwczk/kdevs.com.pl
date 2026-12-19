@@ -5,11 +5,14 @@ import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
 import HeroWireframe from '../components/ui/HeroWireframe.astro';
+import Tick from '../components/ui/Tick.astro';
+import SchematEyebrow from '../components/ui/SchematEyebrow.astro';
+import Znacznik from '../components/ui/Znacznik.astro';
 import { Image } from 'astro:assets';
 import kacper from '../assets/kacper.jpg';
 import { proces } from '../config/proces';
 import { gwarancje } from '../config/gwarancje';
-import { trustStripDomyslny, ktoRobiDomyslny } from '../config/zaufanie';
+import { ktoRobiDomyslny } from '../config/zaufanie';
 import { serwis, faqPage, okruszki } from '../lib/schema';
 
 export async function getStaticPaths() {
@@ -24,7 +27,6 @@ const { Content } = await render(entry);
 const heroHeadline = d.heroHeadline ?? d.title;
 const heroSubhead = d.heroSubhead ?? d.tagline;
 const jestStrony = d.heroWariant === 'strony';
-const trustStrip = d.trustStrip.length ? d.trustStrip : trustStripDomyslny;
 const ktoRobi = d.ktoRobi ?? ktoRobiDomyslny;
 const ktoRobiTytul = d.ktoRobiTytul ?? 'Z kim pracujesz';
 
@@ -42,12 +44,34 @@ const realizacjeTej = jestStrony
       )
     ).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
   : [];
+const flagship = realizacjeTej[0];
 
 const cta = d.cta ?? { tekst: 'Bezpłatna rozmowa', href: '/kontakt' };
 const drugieCta =
   d.technologie.length > 0
     ? { href: '#technologie', tekst: 'Zobacz, na czym to robię' }
     : { href: '#cennik', tekst: 'Cena i czas' };
+
+// Parametry usługi (nie obietnice) do bloku „Specyfikacja".
+const spec = [
+  { w: d.cenaOd, e: 'Cena startowa', akcent: true },
+  { w: d.czas, e: 'Zwykły czas realizacji' },
+  { w: '1', e: 'Osoba od rozmowy po opiekę' },
+  { w: 'Zdalnie', e: 'Cała Polska, bez dojazdów' },
+];
+const wartoscKlasa = (v: string) =>
+  v.length <= 12
+    ? 'font-display text-[clamp(1.7rem,3.6vw,2.3rem)] font-bold leading-none tracking-[-0.02em] tabular-nums'
+    : 'font-display text-lg font-bold leading-snug tracking-[-0.01em]';
+
+// Kręgosłup numeracji: numer rośnie tylko dla faktycznie renderowanych sekcji.
+let _sek = 0;
+const nr = () => String(++_sek).padStart(2, '0');
+
+const h2Hero =
+  'font-display text-[clamp(2rem,3.5vw,2.6rem)] font-bold tracking-[-0.02em] text-balance text-ink';
+const h2Sec =
+  'font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-tight text-balance text-ink';
 
 const jsonLd = [
   serwis({ nazwa: d.title, opis: d.opis, cenaOd: d.cenaOd, sciezka: `/${entry.id}` }),
@@ -59,7 +83,7 @@ const jsonLd = [
 <StronaLayout title={d.title} description={d.opis} jsonLd={jsonLd}>
   {/* Hero */}
   <section class:list={[jestStrony && 'hero-grid']}>
-    <Container class="py-14 sm:py-20">
+    <Container class="pb-14 pt-8 sm:py-20">
       <nav class="mb-6 text-sm text-ink-faint" aria-label="Okruszki">
         <a href="/" class="hover:text-ink">
           Start
@@ -72,34 +96,23 @@ const jsonLd = [
           {d.heroEyebrow && (
             <p class="mb-3 text-sm font-semibold text-accent-strong">{d.heroEyebrow}</p>
           )}
-          <h1 class="font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink">
+          <h1 class="font-display text-[clamp(2.4rem,5vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.03em] text-balance text-ink">
             {heroHeadline}
           </h1>
-          <p class="mt-4 max-w-[54ch] text-lg text-ink-soft">{heroSubhead}</p>
+          <p class="mt-5 max-w-[56ch] text-lg leading-[1.6] text-ink-soft text-pretty">
+            {heroSubhead}
+          </p>
           {d.heroBullets.length > 0 && (
             <ul class="mt-6 space-y-2.5">
               {d.heroBullets.map((b) => (
                 <li class="flex items-start gap-2.5">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="mt-0.5 flex-none text-accent-strong"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12.5l4 4 10-10" />
-                  </svg>
+                  <Tick size={18} class="mt-0.5 text-accent-strong" />
                   <span class="text-ink">{b}</span>
                 </li>
               ))}
             </ul>
           )}
-          <div class="mt-7 flex flex-wrap gap-3">
+          <div class="mt-8 flex flex-wrap gap-3">
             <Button
               href={cta.href}
               variant="primary"
@@ -116,14 +129,20 @@ const jsonLd = [
         {jestStrony ? (
           <HeroWireframe />
         ) : (
-          <dl class="grid grid-cols-2 gap-4">
-            <div class="rounded-card border border-border bg-surface p-5">
-              <dt class="text-sm text-ink-faint">Cena</dt>
-              <dd class="mt-1 font-display text-2xl font-bold text-accent-strong">{d.cenaOd}</dd>
+          <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border">
+            <div class="bg-surface p-6">
+              <dd class="font-display text-2xl font-bold tracking-[-0.02em] tabular-nums text-accent-strong">
+                {d.cenaOd}
+              </dd>
+              <dt class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">
+                Cena startowa
+              </dt>
             </div>
-            <div class="rounded-card border border-border bg-surface p-5">
-              <dt class="text-sm text-ink-faint">Czas realizacji</dt>
-              <dd class="mt-1 font-display text-2xl font-bold text-ink">{d.czas}</dd>
+            <div class="bg-surface p-6">
+              <dd class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{d.czas}</dd>
+              <dt class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">
+                Czas realizacji
+              </dt>
             </div>
           </dl>
         )}
@@ -131,56 +150,56 @@ const jsonLd = [
     </Container>
   </section>
 
-  {/* Pasek faktów / zaufania */}
-  {trustStrip.length > 0 && (
-    <section class="bg-ink text-white">
-      <Container class="py-4">
-        <ul class="flex flex-wrap items-center justify-center gap-y-2 text-sm sm:justify-between">
-          {trustStrip.map((t, i) => (
-            <li
-              class:list={[
-                'flex items-center gap-2 px-4',
-                i > 0 && 'sm:border-l sm:border-white/15',
-              ]}
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="flex-none text-accent"
-                aria-hidden="true"
-              >
-                <path d="M5 12.5l4 4 10-10" />
-              </svg>
-              <span class="text-white/85">{t}</span>
-            </li>
+  {/* 00 Specyfikacja (parametry usługi) */}
+  <section class="border-y border-border bg-surface">
+    <Container class="py-14 sm:py-20">
+      <SchematEyebrow nr="00" label="Specyfikacja" class="mb-8" />
+      <div class="relative">
+        <Znacznik />
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-4">
+          {spec.map((s) => (
+            <div class="bg-surface px-6 py-9 md:py-11">
+              <dd class:list={[wartoscKlasa(s.w), s.akcent ? 'text-accent-strong' : 'text-ink']}>
+                {s.w}
+              </dd>
+              <dt class="mt-3 font-mono text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-ink-faint">
+                {s.e}
+              </dt>
+            </div>
           ))}
-        </ul>
-      </Container>
-    </section>
-  )}
+        </dl>
+      </div>
+    </Container>
+  </section>
 
-  {/* Na czym zrobię (selektor technologii) */}
+  {/* Na czym robię — numerowana matryca */}
   {d.technologie.length > 0 && (
-    <section id="technologie" class="scroll-mt-20 bg-muted">
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          {d.technologieTytul ?? 'Na czym zrobię Twoją stronę'}
-        </h2>
-        <p class="mt-3 max-w-[62ch] text-ink-soft">
+    <section id="technologie" class="scroll-mt-20">
+      <Container class="py-14 sm:py-20">
+        <SchematEyebrow nr={nr()} label="Na czym robię" class="mb-3" />
+        <h2 class={h2Sec}>{d.technologieTytul ?? 'Na czym zrobię Twoją stronę'}</h2>
+        <p class="mt-4 max-w-[62ch] leading-[1.7] text-ink-soft text-pretty">
           {d.technologieOpis ??
             'Nie wciskam Ci jednego systemu. Dobieram narzędzie pod Twój cel i budżet, a na rozmowie mówię wprost, co bardziej się opłaca i dlaczego. Cokolwiek wybierzemy, treści zmieniasz potem sam, a kod i domena od początku są Twoje.'}
         </p>
         <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {d.technologie.map((t) => (
-            <div class="bg-surface p-6">
-              <h3 class="font-display text-lg font-bold text-ink">{t.nazwa}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{t.kiedy}</p>
+          {d.technologie.map((t, i) => (
+            <div class="relative bg-surface p-6">
+              <span class="font-mono text-sm tabular-nums text-ink-faint">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <svg
+                class="absolute right-5 top-5 size-2.5 text-border"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <h3 class="mt-3 font-display text-lg font-bold text-ink">{t.nazwa}</h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft text-pretty">{t.kiedy}</p>
             </div>
           ))}
         </div>
@@ -189,51 +208,53 @@ const jsonLd = [
   )}
 
   {/* Z kim pracujesz */}
-  {ktoRobi && (
-    <section>
-      <Container class="py-14 sm:py-16">
-        <div class="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
-          <div class="mx-auto w-40 shrink-0 md:w-48">
-            <div class="aspect-square overflow-hidden rounded-card border border-border bg-muted">
-              <Image
-                src={kacper}
-                alt="Kacper Kawczak, założyciel KDevs"
-                width={240}
-                height={240}
-                class="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
-          <div>
-            <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-              {ktoRobiTytul}
-            </h2>
-            <p class="mt-3 max-w-[60ch] text-lg text-ink-soft">{ktoRobi}</p>
-            <div class="mt-5">
-              <Button href="/kto-za-tym-stoi" variant="secondary">
-                Więcej o mnie
-              </Button>
-            </div>
+  <section>
+    <Container class="py-14 sm:py-20">
+      <div class="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
+        <div class="relative mx-auto w-full max-w-[22rem]">
+          <Znacznik />
+          <div class="aspect-[4/5] overflow-hidden rounded-card border border-border bg-muted">
+            <Image
+              src={kacper}
+              alt="Kacper Kawczak, założyciel KDevs"
+              width={480}
+              height={600}
+              class="h-full w-full object-cover object-top"
+            />
           </div>
         </div>
-      </Container>
-    </section>
-  )}
+        <div>
+          <SchematEyebrow nr={nr()} label="Zespół" class="mb-3" />
+          <h2 class={h2Sec}>{ktoRobiTytul}</h2>
+          <p class="mt-4 max-w-[60ch] text-lg leading-[1.7] text-ink-soft text-pretty">{ktoRobi}</p>
+          <div class="mt-6">
+            <Button href="/kto-za-tym-stoi" variant="secondary">
+              Więcej o mnie
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
 
   {/* Problem + rozwiązanie */}
   {(d.problem || d.rozwiazanie) && (
-    <section class="bg-muted">
-      <Container class="grid gap-6 py-14 sm:py-16 md:grid-cols-2">
+    <section>
+      <Container class="grid gap-6 py-14 sm:py-20 md:grid-cols-2">
         {d.problem && (
-          <div class="rounded-card border border-border bg-surface p-6">
-            <h2 class="font-display text-lg font-bold text-ink">Problem</h2>
-            <p class="mt-2 text-ink-soft">{d.problem}</p>
+          <div class="rounded-card border border-border bg-surface p-7">
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">
+              Problem
+            </h2>
+            <p class="mt-3 text-lg leading-[1.6] text-ink text-pretty">{d.problem}</p>
           </div>
         )}
         {d.rozwiazanie && (
-          <div class="rounded-card border border-accent/30 bg-accent-soft p-6">
-            <h2 class="font-display text-lg font-bold text-accent-strong">Jak to rozwiązuję</h2>
-            <p class="mt-2 text-ink">{d.rozwiazanie}</p>
+          <div class="rounded-card border border-accent/40 bg-accent-soft p-7">
+            <h2 class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-accent-strong">
+              Jak to rozwiązuję
+            </h2>
+            <p class="mt-3 text-lg leading-[1.6] text-ink text-pretty">{d.rozwiazanie}</p>
           </div>
         )}
       </Container>
@@ -242,29 +263,30 @@ const jsonLd = [
 
   {/* Lead (treść MDX) */}
   <section>
-    <Container class="py-14 sm:py-16">
-      <div class="max-w-[62ch] space-y-4 text-lg leading-relaxed text-ink-soft [&_strong]:text-ink">
+    <Container class="py-14 sm:py-20">
+      <div class="max-w-[62ch] space-y-4 text-lg leading-[1.7] text-ink-soft [&_strong]:text-ink">
         <Content />
       </div>
     </Container>
   </section>
 
-  {/* Co dostajesz */}
+  {/* Co dostajesz — manifest zakresu */}
   {d.coDostajesz.length > 0 && (
-    <section class="bg-muted">
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Co dokładnie dostajesz
-        </h2>
-        <div class="mt-8 grid gap-5 sm:grid-cols-2">
-          {d.coDostajesz.map((p) => (
-            <div class="flex gap-4 rounded-card border border-border bg-surface p-5">
-              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-[7px] bg-accent-soft text-xs font-bold text-accent-strong">
-                ✓
-              </span>
+    <section>
+      <Container class="py-14 sm:py-20">
+        <SchematEyebrow nr={nr()} label="Zakres" class="mb-3" />
+        <h2 class={h2Sec}>Co dokładnie dostajesz</h2>
+        <div class="mt-10 grid gap-x-12 sm:grid-cols-2">
+          {d.coDostajesz.map((p, i) => (
+            <div
+              class:list={['flex gap-4 border-t border-border py-6', i === 0 && 'sm:col-span-2']}
+            >
+              <Tick size={22} class="mt-0.5 text-ink" />
               <div>
                 <h3 class="font-display font-semibold text-ink">{p.tytul}</h3>
-                <p class="mt-1 text-[0.97rem] text-ink-soft">{p.opis}</p>
+                <p class="mt-1 text-[0.97rem] leading-relaxed text-ink-soft text-pretty">
+                  {p.opis}
+                </p>
               </div>
             </div>
           ))}
@@ -276,39 +298,48 @@ const jsonLd = [
   {/* Pakiety */}
   {d.pakiety.length > 0 && (
     <section id="cennik" class="scroll-mt-20">
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Pakiety
-        </h2>
-        <p class="mt-3 max-w-[54ch] text-ink-soft">
+      <Container class="py-20 sm:py-28">
+        <SchematEyebrow nr={nr()} label="Cennik" class="mb-3" />
+        <h2 class={h2Hero}>Pakiety</h2>
+        <div class="mt-5 h-px w-full bg-border" aria-hidden="true"></div>
+        <p class="mt-6 max-w-[54ch] leading-[1.7] text-ink-soft text-pretty">
           Wybierz zakres dopasowany do etapu, na jakim jesteś. Większe projekty wyceniam
           indywidualnie po rozmowie.
         </p>
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
           {d.pakiety.map((p) => (
             <div
               class:list={[
-                'flex flex-col rounded-card border bg-surface p-6',
-                p.wyrozniony ? 'border-accent ring-1 ring-accent' : 'border-border',
+                'flex h-full flex-col rounded-card border p-6',
+                p.wyrozniony
+                  ? 'border-accent-strong bg-surface shadow-lift lg:-translate-y-3'
+                  : 'border-border bg-surface',
               ]}
             >
               {p.wyrozniony && (
-                <span class="mb-3 w-fit rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
+                <span class="mb-3 w-fit rounded-pill bg-accent-strong px-2.5 py-1 text-xs font-semibold text-white">
                   Najczęściej wybierany
                 </span>
               )}
               <h3 class="font-display text-lg font-bold text-ink">{p.nazwa}</h3>
-              <p class="mt-1 font-display text-2xl font-bold text-accent-strong">{p.cena}</p>
-              <p class="mt-2 text-[0.95rem] text-ink-soft">{p.opis}</p>
-              <ul class="mt-4 grow space-y-2 text-[0.95rem]">
+              <p
+                class:list={[
+                  'mt-1 font-display text-2xl font-bold tracking-[-0.01em] tabular-nums',
+                  p.wyrozniony ? 'text-accent-strong' : 'text-ink',
+                ]}
+              >
+                {p.cena}
+              </p>
+              <p class="mt-2 text-[0.95rem] text-ink-soft text-pretty">{p.opis}</p>
+              <ul class="mt-4 grow space-y-2.5 text-[0.95rem]">
                 {p.zawiera.map((z) => (
-                  <li class="flex gap-2">
-                    <span class="font-bold text-accent-strong">✓</span>
+                  <li class="flex gap-2.5">
+                    <Tick size={18} class="mt-0.5 text-ink-faint" />
                     <span class="text-ink-soft">{z}</span>
                   </li>
                 ))}
               </ul>
-              <div class="mt-5">
+              <div class="mt-6">
                 <Button
                   href={cta.href}
                   variant={p.wyrozniony ? 'primary' : 'secondary'}
@@ -325,162 +356,158 @@ const jsonLd = [
     </section>
   )}
 
-  {/* Realizacje (projekty własne) */}
-  {realizacjeTej.length > 0 && (
-    <section class="bg-muted">
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Zobacz, jak pracuję
-        </h2>
-        <p class="mt-3 max-w-[62ch] text-ink-soft">
-          Nie udaję, że mam za sobą setki wdrożeń ani ściany cudzych logotypów. Pokazuję uczciwie
-          to, co zbudowałem sam, oznaczone jako projekt własny, razem z efektem, który sam
-          sprawdzisz.
+  {/* Realizacje — flagowy projekt własny */}
+  {flagship && (
+    <section>
+      <Container class="py-20 sm:py-28">
+        <SchematEyebrow nr={nr()} label="Realizacje" class="mb-3" />
+        <h2 class={h2Hero}>Zobacz, jak pracuję</h2>
+        <div class="mt-5 h-px w-full bg-border" aria-hidden="true"></div>
+        <p class="mt-6 max-w-[62ch] text-lg leading-[1.7] text-ink-soft text-pretty">
+          Pokazuję w całości to, co zbudowałem sam. Sprawdzisz na żywo, jak działa i jak jest
+          zrobione, zanim zamówisz swoje.
         </p>
-        <div class="mt-8 grid gap-6 md:grid-cols-2">
-          {realizacjeTej.map((r) => (
-            <a
-              href={`/realizacje/${r.id}`}
-              class="group block overflow-hidden rounded-card border border-border bg-surface transition hover:shadow-lift"
-            >
-              <div class="flex items-center gap-1.5 border-b border-border bg-muted px-4 py-2.5">
-                <span class="size-2 rounded-full bg-border"></span>
-                <span class="size-2 rounded-full bg-border"></span>
-                <span class="size-2 rounded-full bg-border"></span>
-                <span class="ml-2 truncate text-xs text-ink-faint">
-                  {r.data.linkZewnetrzny ?? 'projekt własny'}
-                </span>
-              </div>
-              {r.data.cover && (
+        <div class="mt-10 grid items-center gap-8 lg:grid-cols-[1.25fr_0.9fr] lg:gap-14">
+          <div class="relative">
+            <Znacznik />
+            {flagship.data.cover && (
+              <div class="overflow-hidden rounded-card border border-border bg-muted shadow-soft">
                 <Image
-                  src={r.data.cover}
-                  alt={r.data.coverAlt ?? r.data.title}
-                  widths={[400, 800]}
-                  sizes="(max-width: 768px) 100vw, 560px"
+                  src={flagship.data.cover}
+                  alt={flagship.data.coverAlt ?? flagship.data.title}
+                  widths={[500, 900, 1200]}
+                  sizes="(max-width: 1024px) 100vw, 640px"
                   class="aspect-[16/10] w-full object-cover object-top"
                 />
-              )}
-              <div class="p-5">
-                <span class="rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
-                  Projekt własny
-                </span>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink group-hover:text-accent-strong">
-                  {r.data.title}
-                </h3>
-                {r.data.efekt && <p class="mt-1.5 text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
               </div>
-            </a>
-          ))}
-        </div>
-        <div class="mt-8">
-          <a href="/realizacje" class="font-semibold text-accent-strong hover:underline">
-            Zobacz wszystkie realizacje
-          </a>
+            )}
+            <p class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">
+              Projekt własny
+            </p>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink">{flagship.data.title}</h3>
+            <dl class="mt-4 divide-y divide-border border-y border-border text-sm">
+              <div class="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                <dt class="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-faint">
+                  Branża
+                </dt>
+                <dd class="text-ink">{flagship.data.branza}</dd>
+              </div>
+              {flagship.data.technologie.length > 0 && (
+                <div class="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                  <dt class="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-faint">
+                    Stack
+                  </dt>
+                  <dd class="text-ink">{flagship.data.technologie.join(', ')}</dd>
+                </div>
+              )}
+              <div class="grid grid-cols-[6rem_1fr] gap-4 py-3">
+                <dt class="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-faint">
+                  Status
+                </dt>
+                <dd class="text-ink">Projekt własny</dd>
+              </div>
+            </dl>
+            {flagship.data.efekt && (
+              <p class="mt-5 text-lg leading-[1.6] text-ink text-pretty">{flagship.data.efekt}</p>
+            )}
+            <div class="mt-6 flex flex-wrap gap-3">
+              <Button href={`/realizacje/${flagship.id}`} variant="secondary">
+                Zobacz realizację
+              </Button>
+              {flagship.data.linkZewnetrzny && (
+                <Button href={flagship.data.linkZewnetrzny} variant="ghost">
+                  Otwórz na żywo
+                </Button>
+              )}
+            </div>
+          </div>
         </div>
       </Container>
     </section>
   )}
 
-  {/* Zastosowania */}
+  {/* Gdzie to się sprawdza — ruled editorial list */}
   {d.zastosowania.length > 0 && (
     <section>
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Gdzie to się sprawdza
-        </h2>
-        <p class="mt-3 max-w-[54ch] text-ink-soft">
+      <Container class="py-14 sm:py-20">
+        <SchematEyebrow nr={nr()} label="Zastosowania" class="mb-3" />
+        <h2 class={h2Sec}>Gdzie to się sprawdza</h2>
+        <p class="mt-4 max-w-[54ch] leading-[1.7] text-ink-soft text-pretty">
           Kilka przykładów. Jeśli Twojej branży tu nie ma, to nie problem. Zadzwoń, powiem wprost,
           czy mogę pomóc.
         </p>
-        <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-3">
-          {d.zastosowania.map((z) => (
-            <div class="bg-surface p-6">
-              <span class="grid size-10 place-items-center rounded-[10px] bg-accent-soft text-accent-strong">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="5" />
-                  <circle cx="12" cy="12" r="1.3" />
-                </svg>
+        <ol class="mt-10 border-t border-border">
+          {d.zastosowania.map((z, i) => (
+            <li class="grid items-baseline gap-x-6 gap-y-2 border-b border-border py-6 sm:grid-cols-[3.5rem_1fr_auto]">
+              <span class="font-display text-2xl font-bold tabular-nums text-ink-faint">
+                {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 class="mt-4 font-display font-semibold text-ink">{z.branza}</h3>
-              <p class="mt-1.5 text-[0.95rem] text-ink-soft">{z.opis}</p>
+              <div>
+                <h3 class="font-display font-semibold text-ink">{z.branza}</h3>
+                <p class="mt-1 text-ink-soft text-pretty">{z.opis}</p>
+              </div>
               {z.rezultat && (
-                <p class="mt-3 text-sm font-medium text-accent-strong">{z.rezultat}</p>
+                <span class="text-sm font-medium text-accent-strong sm:text-right">
+                  {z.rezultat}
+                </span>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Container>
     </section>
   )}
 
   {/* Proces */}
-  <section class="bg-muted">
-    <Container class="py-14 sm:py-16">
-      <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-        Jak przebiega współpraca
-      </h2>
-      <ol class="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+  <section>
+    <Container class="py-14 sm:py-20">
+      <SchematEyebrow nr={nr()} label="Proces" class="mb-3" />
+      <h2 class={h2Sec}>Jak przebiega współpraca</h2>
+      <ol class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {proces.map((krok, i) => (
           <li>
             <div class="flex items-center">
-              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent-strong font-display text-sm font-bold text-white">
+              <span class="font-display text-2xl font-bold tabular-nums text-ink">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span
                 class:list={[
-                  'ml-2 hidden h-px grow bg-border lg:block',
+                  'ml-3 hidden h-px grow bg-border lg:block',
                   i === proces.length - 1 && 'lg:hidden',
                 ]}
               />
             </div>
             <h3 class="mt-3 font-display text-base font-semibold text-ink">{krok.tytul}</h3>
-            <p class="mt-1.5 text-[0.9rem] leading-relaxed text-ink-soft">{krok.opis}</p>
+            <p class="mt-1.5 text-[0.9rem] leading-relaxed text-ink-soft text-pretty">
+              {krok.opis}
+            </p>
           </li>
         ))}
       </ol>
     </Container>
   </section>
 
-  {/* Gwarancje */}
+  {/* Gwarancje — manifest zasad */}
   <section>
-    <Container class="py-14 sm:py-16">
-      <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-        Tak pracuję, żebyś był spokojny
-      </h2>
-      <p class="mt-3 max-w-[54ch] text-ink-soft">
+    <Container class="py-14 sm:py-20">
+      <SchematEyebrow nr={nr()} label="Gwarancje" class="mb-3" />
+      <h2 class={h2Sec}>Tak pracuję, żebyś był spokojny</h2>
+      <p class="mt-4 max-w-[54ch] leading-[1.7] text-ink-soft text-pretty">
         Wydajesz pieniądze u jednej osoby, nie w agencji bez twarzy. Dlatego wszystko ustalamy jasno
         i na piśmie.
       </p>
-      <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-        {gwarancje.map((g) => (
-          <div class="bg-surface p-6">
-            <span class="grid size-10 place-items-center rounded-[10px] bg-accent-soft text-accent-strong">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                set:html={g.ico}
-              />
+      <div class="mt-10 divide-y divide-border border-y border-border sm:grid sm:grid-cols-2 sm:gap-x-12 sm:divide-y-0">
+        {gwarancje.map((g, i) => (
+          <div class="grid gap-2 py-7 md:grid-cols-[7rem_1fr] md:gap-8">
+            <span class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint">
+              Zasada {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 class="mt-4 font-display font-semibold text-ink">{g.tytul}</h3>
-            <p class="mt-1.5 text-[0.95rem] text-ink-soft">{g.opis}</p>
+            <div>
+              <h3 class="font-display text-xl font-semibold text-balance text-ink">{g.tytul}</h3>
+              <p class="mt-1.5 leading-relaxed text-ink-soft text-pretty">{g.opis}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -490,11 +517,12 @@ const jsonLd = [
   {/* FAQ */}
   {faqItems.length > 0 && (
     <section class="bg-muted">
-      <Container class="py-14 sm:py-16">
+      <Container class="py-14 sm:py-20">
         <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-            Pytania o {d.title.toLowerCase()}
-          </h2>
+          <div>
+            <SchematEyebrow nr={nr()} label="Pytania" class="mb-3" />
+            <h2 class={h2Sec}>Pytania o {d.title.toLowerCase()}</h2>
+          </div>
           <FaqAkordeon items={faqItems} />
         </div>
       </Container>
@@ -503,16 +531,16 @@ const jsonLd = [
 
   {/* Końcowe CTA */}
   <section>
-    <Container class="py-14 sm:py-16">
-      <div class="rounded-card bg-ink p-8 text-center text-white sm:p-10">
-        <h2 class="font-display text-2xl font-bold sm:text-3xl">
+    <Container class="py-20 sm:py-28">
+      <div class="rounded-card bg-ink p-8 text-center text-white sm:p-12">
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-bold text-balance">
           {d.ctaKoncoweTytul ?? 'Zróbmy to razem'}
         </h2>
-        <p class="mx-auto mt-2 max-w-[52ch] text-white/70">
+        <p class="mx-auto mt-3 max-w-[52ch] leading-[1.6] text-white/70 text-pretty">
           {d.ctaKoncoweOpis ??
             'Opisz w dwóch zdaniach, czego potrzebujesz. Odpowiadam osobiście i powiem wprost, czy i jak da się to zrobić.'}
         </p>
-        <div class="mt-6">
+        <div class="mt-7">
           <Button
             href={cta.href}
             variant="primary"
@@ -522,11 +550,10 @@ const jsonLd = [
             {cta.tekst}
           </Button>
         </div>
-        {jestStrony && (
-          <p class="mt-4 text-sm text-white/55">
-            Strony od 1500 zł, zwykle 2-4 tygodnie, termin na piśmie.
-          </p>
-        )}
+        <p class="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-white/55">
+          {d.cenaOd} <span class="text-white/30">/</span> {d.czas}
+          <span class="text-white/30">/</span> termin na piśmie
+        </p>
       </div>
     </Container>
   </section>
@@ -537,6 +564,6 @@ const jsonLd = [
     background-image:
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 26px 26px;
+    background-size: 24px 24px;
   }
 </style>

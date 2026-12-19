@@ -1,0 +1,23 @@
+---
+/** Jeden, spójny ptaszek na całej stronie. Kolor dziedziczy z currentColor. */
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: cls = '', size = 22 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['flex-none', cls]}
+  aria-hidden="true"
+>
+  <path d="M5 12.5l4 4 10-10"></path>
+</svg>

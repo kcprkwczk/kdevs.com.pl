@@ -1,0 +1,26 @@
+---
+/**
+ * Narożne znaczniki „+" jak na rysunku technicznym (CAD).
+ * Wstaw jako dziecko kontenera z `position: relative` (bez overflow-hidden).
+ */
+const rogi = [
+  'left-1.5 top-1.5',
+  'right-1.5 top-1.5',
+  'bottom-1.5 left-1.5',
+  'bottom-1.5 right-1.5',
+];
+---
+
+<span class="pointer-events-none absolute inset-0" aria-hidden="true">
+  {rogi.map((pos) => (
+    <svg
+      class:list={['absolute size-2.5 text-border', pos]}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  ))}
+</span>

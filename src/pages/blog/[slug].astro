@@ -5,6 +5,7 @@ import Container from '../../components/ui/Container.astro';
 import Button from '../../components/ui/Button.astro';
 import { site } from '../../config/site';
 import { blogPosting, okruszki } from '../../lib/schema';
+import { ogImagePath } from '../../lib/og';
 
 export async function getStaticPaths() {
   const wpisy = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -24,7 +25,7 @@ const jsonLd = [
     dataPub: d.pubDate,
     dataMod: d.updatedDate,
     autor: d.autor,
-    obraz: new URL(site.ogImageDefault, site.url).href,
+    obraz: new URL(ogImagePath(sciezka), site.url).href,
   }),
   okruszki([
     { nazwa: 'Start', sciezka: '/' },

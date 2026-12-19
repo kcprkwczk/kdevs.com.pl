@@ -1,4 +1,42 @@
+# KDevs — roboty wyszukiwarek i asystentów AI mile widziane.
 User-agent: *
 Allow: /
 
+# Asystenci i wyszukiwarki AI (odpowiedzi i cytowania) — jawnie dozwolone.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://kdevs.com.pl/sitemap-index.xml
+
+# Mapa strony dla modeli językowych (AEO/GEO):
+# https://kdevs.com.pl/llms.txt

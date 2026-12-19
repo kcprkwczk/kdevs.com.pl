@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import kacper from '../assets/kacper.jpg';
 import { proces } from '../config/proces';
 import { gwarancje } from '../config/gwarancje';
+import { trustStripDomyslny, ktoRobiDomyslny } from '../config/zaufanie';
 import { serwis, faqPage, okruszki } from '../lib/schema';
 
 export async function getStaticPaths() {
@@ -23,6 +24,9 @@ const { Content } = await render(entry);
 const heroHeadline = d.heroHeadline ?? d.title;
 const heroSubhead = d.heroSubhead ?? d.tagline;
 const jestStrony = d.heroWariant === 'strony';
+const trustStrip = d.trustStrip.length ? d.trustStrip : trustStripDomyslny;
+const ktoRobi = d.ktoRobi ?? ktoRobiDomyslny;
+const ktoRobiTytul = d.ktoRobiTytul ?? 'Z kim pracujesz';
 
 const faqItems = d.faqKategoria
   ? (await getCollection('faq', ({ data }) => !data.draft && data.kategoria === d.faqKategoria))
@@ -128,11 +132,11 @@ const jsonLd = [
   </section>
 
   {/* Pasek faktów / zaufania */}
-  {d.trustStrip.length > 0 && (
+  {trustStrip.length > 0 && (
     <section class="bg-ink text-white">
       <Container class="py-4">
         <ul class="flex flex-wrap items-center justify-center gap-y-2 text-sm sm:justify-between">
-          {d.trustStrip.map((t, i) => (
+          {trustStrip.map((t, i) => (
             <li
               class:list={[
                 'flex items-center gap-2 px-4',
@@ -166,12 +170,11 @@ const jsonLd = [
     <section id="technologie" class="scroll-mt-20 bg-muted">
       <Container class="py-14 sm:py-16">
         <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Na czym zrobię Twoją stronę
+          {d.technologieTytul ?? 'Na czym zrobię Twoją stronę'}
         </h2>
         <p class="mt-3 max-w-[62ch] text-ink-soft">
-          Nie wciskam Ci jednego systemu. Dobieram narzędzie pod Twój cel i budżet, a na rozmowie
-          mówię wprost, co bardziej się opłaca i dlaczego. Cokolwiek wybierzemy, treści zmieniasz
-          potem sam, a kod i domena od początku są Twoje.
+          {d.technologieOpis ??
+            'Nie wciskam Ci jednego systemu. Dobieram narzędzie pod Twój cel i budżet, a na rozmowie mówię wprost, co bardziej się opłaca i dlaczego. Cokolwiek wybierzemy, treści zmieniasz potem sam, a kod i domena od początku są Twoje.'}
         </p>
         <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {d.technologie.map((t) => (
@@ -185,8 +188,8 @@ const jsonLd = [
     </section>
   )}
 
-  {/* Kto robi Twoją stronę */}
-  {d.ktoRobi && (
+  {/* Z kim pracujesz */}
+  {ktoRobi && (
     <section>
       <Container class="py-14 sm:py-16">
         <div class="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
@@ -203,9 +206,9 @@ const jsonLd = [
           </div>
           <div>
             <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-              Kto robi Twoją stronę
+              {ktoRobiTytul}
             </h2>
-            <p class="mt-3 max-w-[60ch] text-lg text-ink-soft">{d.ktoRobi}</p>
+            <p class="mt-3 max-w-[60ch] text-lg text-ink-soft">{ktoRobi}</p>
             <div class="mt-5">
               <Button href="/kto-za-tym-stoi" variant="secondary">
                 Więcej o mnie

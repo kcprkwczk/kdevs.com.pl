@@ -44,7 +44,10 @@ const uslugi = defineCollection({
       heroBullets: z.array(z.string()).default([]), // punkty wartości nad linią gięcia
       trustStrip: z.array(z.string()).default([]), // pasek faktów/zaufania pod hero
       technologie: z.array(z.object({ nazwa: z.string(), kiedy: z.string() })).default([]), // kafle „na czym robię"
-      ktoRobi: z.string().optional(), // blok „kto robi Twoją stronę"
+      technologieTytul: z.string().optional(), // nagłówek sekcji technologii
+      technologieOpis: z.string().optional(), // wstęp sekcji technologii
+      ktoRobi: z.string().optional(), // blok „z kim pracujesz" (domyślnie wspólny tekst)
+      ktoRobiTytul: z.string().optional(), // nagłówek bloku „z kim pracujesz"
       ctaKoncoweTytul: z.string().optional(), // nagłówek końcowego CTA
       ctaKoncoweOpis: z.string().optional(), // opis końcowego CTA
       problem: z.string().optional(), // sekcja "problem klienta"

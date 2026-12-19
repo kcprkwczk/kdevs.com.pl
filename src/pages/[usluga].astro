@@ -4,7 +4,9 @@ import StronaLayout from '../layouts/StronaLayout.astro';
 import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
+import HeroWireframe from '../components/ui/HeroWireframe.astro';
 import { Image } from 'astro:assets';
+import kacper from '../assets/kacper.jpg';
 import { proces } from '../config/proces';
 import { gwarancje } from '../config/gwarancje';
 import { serwis, faqPage, okruszki } from '../lib/schema';
@@ -18,13 +20,30 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 
+const heroHeadline = d.heroHeadline ?? d.title;
+const heroSubhead = d.heroSubhead ?? d.tagline;
+const jestStrony = d.heroWariant === 'strony';
+
 const faqItems = d.faqKategoria
   ? (await getCollection('faq', ({ data }) => !data.draft && data.kategoria === d.faqKategoria))
       .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
       .map((f) => ({ pytanie: f.data.pytanie, odpowiedz: f.data.odpowiedz }))
   : [];
 
+const realizacjeTej = jestStrony
+  ? (
+      await getCollection(
+        'realizacje',
+        ({ data }) => !data.draft && (data.uslugi ?? []).includes(entry.id),
+      )
+    ).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
+  : [];
+
 const cta = d.cta ?? { tekst: 'Bezpłatna rozmowa', href: '/kontakt' };
+const drugieCta =
+  d.technologie.length > 0
+    ? { href: '#technologie', tekst: 'Zobacz, na czym to robię' }
+    : { href: '#cennik', tekst: 'Cena i czas' };
 
 const jsonLd = [
   serwis({ nazwa: d.title, opis: d.opis, cenaOd: d.cenaOd, sciezka: `/${entry.id}` }),
@@ -35,7 +54,7 @@ const jsonLd = [
 
 <StronaLayout title={d.title} description={d.opis} jsonLd={jsonLd}>
   {/* Hero */}
-  <section>
+  <section class:list={[jestStrony && 'hero-grid']}>
     <Container class="py-14 sm:py-20">
       <nav class="mb-6 text-sm text-ink-faint" aria-label="Okruszki">
         <a href="/" class="hover:text-ink">
@@ -46,44 +65,153 @@ const jsonLd = [
       </nav>
       <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
-          <h1 class="font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink">
-            {d.title}
+          {d.heroEyebrow && (
+            <p class="mb-3 text-sm font-semibold text-accent-strong">{d.heroEyebrow}</p>
+          )}
+          <h1 class="font-display text-[clamp(2.1rem,4.4vw,3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink">
+            {heroHeadline}
           </h1>
-          <p class="mt-4 max-w-[48ch] text-lg text-ink-soft">{d.tagline}</p>
+          <p class="mt-4 max-w-[54ch] text-lg text-ink-soft">{heroSubhead}</p>
+          {d.heroBullets.length > 0 && (
+            <ul class="mt-6 space-y-2.5">
+              {d.heroBullets.map((b) => (
+                <li class="flex items-start gap-2.5">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 flex-none text-accent-strong"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4 4 10-10" />
+                  </svg>
+                  <span class="text-ink">{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <div class="mt-7 flex flex-wrap gap-3">
-            <Button href={cta.href} variant="primary" size="lg">
+            <Button
+              href={cta.href}
+              variant="primary"
+              size="lg"
+              data-umami-event={`cta-${entry.id}-hero`}
+            >
               {cta.tekst}
             </Button>
-            <Button href="#cennik" variant="secondary" size="lg">
-              Cena i czas
+            <Button href={drugieCta.href} variant="secondary" size="lg">
+              {drugieCta.tekst}
             </Button>
           </div>
         </div>
-        <dl class="grid grid-cols-2 gap-4">
-          <div class="rounded-card border border-border bg-surface p-5">
-            <dt class="text-sm text-ink-faint">Cena</dt>
-            <dd class="mt-1 font-display text-2xl font-bold text-accent-strong">{d.cenaOd}</dd>
-          </div>
-          <div class="rounded-card border border-border bg-surface p-5">
-            <dt class="text-sm text-ink-faint">Czas realizacji</dt>
-            <dd class="mt-1 font-display text-2xl font-bold text-ink">{d.czas}</dd>
-          </div>
-        </dl>
+        {jestStrony ? (
+          <HeroWireframe />
+        ) : (
+          <dl class="grid grid-cols-2 gap-4">
+            <div class="rounded-card border border-border bg-surface p-5">
+              <dt class="text-sm text-ink-faint">Cena</dt>
+              <dd class="mt-1 font-display text-2xl font-bold text-accent-strong">{d.cenaOd}</dd>
+            </div>
+            <div class="rounded-card border border-border bg-surface p-5">
+              <dt class="text-sm text-ink-faint">Czas realizacji</dt>
+              <dd class="mt-1 font-display text-2xl font-bold text-ink">{d.czas}</dd>
+            </div>
+          </dl>
+        )}
       </div>
     </Container>
   </section>
 
-  {d.cover && (
+  {/* Pasek faktów / zaufania */}
+  {d.trustStrip.length > 0 && (
+    <section class="bg-ink text-white">
+      <Container class="py-4">
+        <ul class="flex flex-wrap items-center justify-center gap-y-2 text-sm sm:justify-between">
+          {d.trustStrip.map((t, i) => (
+            <li
+              class:list={[
+                'flex items-center gap-2 px-4',
+                i > 0 && 'sm:border-l sm:border-white/15',
+              ]}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="flex-none text-accent"
+                aria-hidden="true"
+              >
+                <path d="M5 12.5l4 4 10-10" />
+              </svg>
+              <span class="text-white/85">{t}</span>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  )}
+
+  {/* Na czym zrobię (selektor technologii) */}
+  {d.technologie.length > 0 && (
+    <section id="technologie" class="scroll-mt-20 bg-muted">
+      <Container class="py-14 sm:py-16">
+        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+          Na czym zrobię Twoją stronę
+        </h2>
+        <p class="mt-3 max-w-[62ch] text-ink-soft">
+          Nie wciskam Ci jednego systemu. Dobieram narzędzie pod Twój cel i budżet, a na rozmowie
+          mówię wprost, co bardziej się opłaca i dlaczego. Cokolwiek wybierzemy, treści zmieniasz
+          potem sam, a kod i domena od początku są Twoje.
+        </p>
+        <div class="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {d.technologie.map((t) => (
+            <div class="bg-surface p-6">
+              <h3 class="font-display text-lg font-bold text-ink">{t.nazwa}</h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{t.kiedy}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  {/* Kto robi Twoją stronę */}
+  {d.ktoRobi && (
     <section>
-      <Container class="pb-2">
-        <div class="overflow-hidden rounded-card border border-border bg-muted shadow-soft">
-          <Image
-            src={d.cover}
-            alt={d.coverAlt ?? d.title}
-            widths={[700, 1100, 1440]}
-            sizes="(max-width: 1152px) 100vw, 1100px"
-            class="w-full"
-          />
+      <Container class="py-14 sm:py-16">
+        <div class="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
+          <div class="mx-auto w-40 shrink-0 md:w-48">
+            <div class="aspect-square overflow-hidden rounded-card border border-border bg-muted">
+              <Image
+                src={kacper}
+                alt="Kacper Kawczak, założyciel KDevs"
+                width={240}
+                height={240}
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div>
+            <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+              Kto robi Twoją stronę
+            </h2>
+            <p class="mt-3 max-w-[60ch] text-lg text-ink-soft">{d.ktoRobi}</p>
+            <div class="mt-5">
+              <Button href="/kto-za-tym-stoi" variant="secondary">
+                Więcej o mnie
+              </Button>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
@@ -137,6 +265,114 @@ const jsonLd = [
               </div>
             </div>
           ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  {/* Pakiety */}
+  {d.pakiety.length > 0 && (
+    <section id="cennik" class="scroll-mt-20">
+      <Container class="py-14 sm:py-16">
+        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+          Pakiety
+        </h2>
+        <p class="mt-3 max-w-[54ch] text-ink-soft">
+          Wybierz zakres dopasowany do etapu, na jakim jesteś. Większe projekty wyceniam
+          indywidualnie po rozmowie.
+        </p>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {d.pakiety.map((p) => (
+            <div
+              class:list={[
+                'flex flex-col rounded-card border bg-surface p-6',
+                p.wyrozniony ? 'border-accent ring-1 ring-accent' : 'border-border',
+              ]}
+            >
+              {p.wyrozniony && (
+                <span class="mb-3 w-fit rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
+                  Najczęściej wybierany
+                </span>
+              )}
+              <h3 class="font-display text-lg font-bold text-ink">{p.nazwa}</h3>
+              <p class="mt-1 font-display text-2xl font-bold text-accent-strong">{p.cena}</p>
+              <p class="mt-2 text-[0.95rem] text-ink-soft">{p.opis}</p>
+              <ul class="mt-4 grow space-y-2 text-[0.95rem]">
+                {p.zawiera.map((z) => (
+                  <li class="flex gap-2">
+                    <span class="font-bold text-accent-strong">✓</span>
+                    <span class="text-ink-soft">{z}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-5">
+                <Button
+                  href={cta.href}
+                  variant={p.wyrozniony ? 'primary' : 'secondary'}
+                  class="w-full"
+                  data-umami-event={`cta-${entry.id}-pakiet`}
+                >
+                  {cta.tekst}
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  {/* Realizacje (projekty własne) */}
+  {realizacjeTej.length > 0 && (
+    <section class="bg-muted">
+      <Container class="py-14 sm:py-16">
+        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
+          Zobacz, jak pracuję
+        </h2>
+        <p class="mt-3 max-w-[62ch] text-ink-soft">
+          Nie udaję, że mam za sobą setki wdrożeń ani ściany cudzych logotypów. Pokazuję uczciwie
+          to, co zbudowałem sam, oznaczone jako projekt własny, razem z efektem, który sam
+          sprawdzisz.
+        </p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {realizacjeTej.map((r) => (
+            <a
+              href={`/realizacje/${r.id}`}
+              class="group block overflow-hidden rounded-card border border-border bg-surface transition hover:shadow-lift"
+            >
+              <div class="flex items-center gap-1.5 border-b border-border bg-muted px-4 py-2.5">
+                <span class="size-2 rounded-full bg-border"></span>
+                <span class="size-2 rounded-full bg-border"></span>
+                <span class="size-2 rounded-full bg-border"></span>
+                <span class="ml-2 truncate text-xs text-ink-faint">
+                  {r.data.linkZewnetrzny ?? 'projekt własny'}
+                </span>
+              </div>
+              {r.data.cover && (
+                <Image
+                  src={r.data.cover}
+                  alt={r.data.coverAlt ?? r.data.title}
+                  widths={[400, 800]}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  class="aspect-[16/10] w-full object-cover object-top"
+                />
+              )}
+              <div class="p-5">
+                <span class="rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
+                  Projekt własny
+                </span>
+                <h3 class="mt-3 font-display text-lg font-bold text-ink group-hover:text-accent-strong">
+                  {r.data.title}
+                </h3>
+                {r.data.efekt && <p class="mt-1.5 text-[0.95rem] text-ink-soft">{r.data.efekt}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="mt-8">
+          <a href="/realizacje" class="font-semibold text-accent-strong hover:underline">
+            Zobacz wszystkie realizacje
+          </a>
         </div>
       </Container>
     </section>
@@ -248,78 +484,6 @@ const jsonLd = [
     </Container>
   </section>
 
-  {/* Pakiety */}
-  {d.pakiety.length > 0 && (
-    <section id="cennik" class="scroll-mt-20 bg-muted">
-      <Container class="py-14 sm:py-16">
-        <h2 class="font-display text-[clamp(1.6rem,3.2vw,2.1rem)] font-bold tracking-tight text-ink">
-          Pakiety
-        </h2>
-        <p class="mt-3 max-w-[54ch] text-ink-soft">
-          Wybierz zakres dopasowany do etapu, na jakim jesteś. Większe projekty wyceniam
-          indywidualnie po rozmowie.
-        </p>
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {d.pakiety.map((p) => (
-            <div
-              class:list={[
-                'flex flex-col rounded-card border bg-surface p-6',
-                p.wyrozniony ? 'border-accent ring-1 ring-accent' : 'border-border',
-              ]}
-            >
-              {p.wyrozniony && (
-                <span class="mb-3 w-fit rounded-pill bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
-                  Najczęściej wybierany
-                </span>
-              )}
-              <h3 class="font-display text-lg font-bold text-ink">{p.nazwa}</h3>
-              <p class="mt-1 font-display text-2xl font-bold text-accent-strong">{p.cena}</p>
-              <p class="mt-2 text-[0.95rem] text-ink-soft">{p.opis}</p>
-              <ul class="mt-4 grow space-y-2 text-[0.95rem]">
-                {p.zawiera.map((z) => (
-                  <li class="flex gap-2">
-                    <span class="font-bold text-accent-strong">✓</span>
-                    <span class="text-ink-soft">{z}</span>
-                  </li>
-                ))}
-              </ul>
-              <div class="mt-5">
-                <Button
-                  href={cta.href}
-                  variant={p.wyrozniony ? 'primary' : 'secondary'}
-                  class="w-full"
-                >
-                  {cta.tekst}
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </section>
-  )}
-
-  {/* Cena i czas */}
-  <section class="scroll-mt-20">
-    <Container class="py-14 sm:py-16">
-      <div class="rounded-card bg-ink p-8 text-white sm:p-10">
-        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 class="font-display text-2xl font-bold">{d.title}</h2>
-            <p class="mt-2">
-              <span class="font-display text-3xl font-bold text-accent">{d.cenaOd}</span>
-              <span class="ml-3 text-white/70">czas realizacji {d.czas}</span>
-            </p>
-            <p class="mt-2 text-sm text-white/60">Dokładna wycena po bezpłatnej rozmowie.</p>
-          </div>
-          <Button href={cta.href} variant="primary" size="lg" class="shrink-0">
-            {cta.tekst}
-          </Button>
-        </div>
-      </div>
-    </Container>
-  </section>
-
   {/* FAQ */}
   {faqItems.length > 0 && (
     <section class="bg-muted">
@@ -333,4 +497,43 @@ const jsonLd = [
       </Container>
     </section>
   )}
+
+  {/* Końcowe CTA */}
+  <section>
+    <Container class="py-14 sm:py-16">
+      <div class="rounded-card bg-ink p-8 text-center text-white sm:p-10">
+        <h2 class="font-display text-2xl font-bold sm:text-3xl">
+          {d.ctaKoncoweTytul ?? 'Zróbmy to razem'}
+        </h2>
+        <p class="mx-auto mt-2 max-w-[52ch] text-white/70">
+          {d.ctaKoncoweOpis ??
+            'Opisz w dwóch zdaniach, czego potrzebujesz. Odpowiadam osobiście i powiem wprost, czy i jak da się to zrobić.'}
+        </p>
+        <div class="mt-6">
+          <Button
+            href={cta.href}
+            variant="primary"
+            size="lg"
+            data-umami-event={`cta-${entry.id}-koncowe`}
+          >
+            {cta.tekst}
+          </Button>
+        </div>
+        {jestStrony && (
+          <p class="mt-4 text-sm text-white/55">
+            Strony od 1500 zł, zwykle 2-4 tygodnie, termin na piśmie.
+          </p>
+        )}
+      </div>
+    </Container>
+  </section>
 </StronaLayout>
+
+<style>
+  .hero-grid {
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+</style>

@@ -36,6 +36,17 @@ const uslugi = defineCollection({
       czas: z.string(), // np. "2–4 tygodnie"
       ikona: z.string().optional(), // identyfikator ikony usługi
       kolejnosc: z.number().default(99), // kolejność na liście usług
+      // Wariant hero: 'strony' = dedykowany pierwszy ekran (szkic przeglądarki, punkty, pasek faktów)
+      heroWariant: z.enum(['domyslny', 'strony']).default('domyslny'),
+      heroEyebrow: z.string().optional(), // nadtytuł nad H1
+      heroHeadline: z.string().optional(), // H1 (gdy inny niż title; title zostaje krótki do <title>)
+      heroSubhead: z.string().optional(), // podtytuł hero (gdy inny niż tagline)
+      heroBullets: z.array(z.string()).default([]), // punkty wartości nad linią gięcia
+      trustStrip: z.array(z.string()).default([]), // pasek faktów/zaufania pod hero
+      technologie: z.array(z.object({ nazwa: z.string(), kiedy: z.string() })).default([]), // kafle „na czym robię"
+      ktoRobi: z.string().optional(), // blok „kto robi Twoją stronę"
+      ctaKoncoweTytul: z.string().optional(), // nagłówek końcowego CTA
+      ctaKoncoweOpis: z.string().optional(), // opis końcowego CTA
       problem: z.string().optional(), // sekcja "problem klienta"
       rozwiazanie: z.string().optional(), // sekcja "rozwiązanie"
       coDostajesz: z.array(z.object({ tytul: z.string(), opis: z.string() })).default([]),

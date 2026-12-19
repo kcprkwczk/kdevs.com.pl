@@ -99,6 +99,30 @@ export function serwis(opts: {
 }
 
 /** FAQPage z listy pytań i odpowiedzi. */
+/** Usługa lokalna — Service z zasięgiem na konkretne miasto/region (lokalne SEO). */
+export function uslugaLokalna(opts: {
+  miasto: string;
+  region?: string;
+  obszar?: string[];
+  opis: string;
+  sciezka: string;
+}): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Strony, aplikacje i automatyzacje dla firm z ${opts.miasto}`,
+    description: opts.opis,
+    serviceType: 'Tworzenie stron internetowych, aplikacji webowych i automatyzacji',
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: opts.miasto },
+      ...(opts.region ? [{ '@type': 'AdministrativeArea', name: opts.region }] : []),
+      ...(opts.obszar ?? []).map((n) => ({ '@type': 'City', name: n })),
+    ],
+    url: abs(opts.sciezka),
+  };
+}
+
 export function faqPage(items: { pytanie: string; odpowiedz: string }[]): Json {
   return {
     '@context': 'https://schema.org',

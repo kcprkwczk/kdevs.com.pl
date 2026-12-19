@@ -3,7 +3,8 @@ import { getCollection, render } from 'astro:content';
 import StronaLayout from '../../layouts/StronaLayout.astro';
 import Container from '../../components/ui/Container.astro';
 import Button from '../../components/ui/Button.astro';
-import { okruszki } from '../../lib/schema';
+import SchematEyebrow from '../../components/ui/SchematEyebrow.astro';
+import { okruszki, uslugaLokalna } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const strony = await getCollection('lokalne', ({ data }) => !data.draft);
@@ -14,7 +15,16 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 
-const jsonLd = [okruszki([{ nazwa: 'Start', sciezka: '/' }, { nazwa: d.miasto }])];
+const jsonLd = [
+  okruszki([{ nazwa: 'Start', sciezka: '/' }, { nazwa: d.miasto }]),
+  uslugaLokalna({
+    miasto: d.miasto,
+    region: d.region,
+    obszar: d.obszar,
+    opis: d.opis,
+    sciezka: `/lokalnie/${entry.id}`,
+  }),
+];
 
 const uslugi = [
   { label: 'Strony internetowe', href: '/strony-internetowe' },
@@ -56,22 +66,44 @@ const uslugi = [
     </Container>
   </section>
 
-  <section class="bg-muted">
-    <Container class="py-12 sm:py-14">
-      <h2 class="font-display text-xl font-bold text-ink">Usługi dla firm z {d.miasto}</h2>
-      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+  <section>
+    <Container class="py-12 sm:py-16">
+      <SchematEyebrow nr="01" label="Usługi" class="mb-3" />
+      <h2 class="font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-tight text-balance text-ink">
+        Usługi dla firm w {d.miastoW ?? d.miasto}
+      </h2>
+      <div class="mt-6 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-3">
         {uslugi.map((u) => (
           <a
             href={u.href}
-            class="rounded-card border border-border bg-surface p-5 font-display font-semibold text-ink transition-colors hover:border-accent hover:text-accent-strong"
+            class="bg-surface p-5 font-display font-semibold text-ink transition-colors hover:text-accent-strong"
           >
             {u.label}
           </a>
         ))}
       </div>
       {d.obszar.length > 0 && (
-        <p class="mt-6 text-sm text-ink-faint">Obsługuję też okolice: {d.obszar.join(' · ')}.</p>
+        <p class="mt-6 text-sm text-ink-faint">Obsługuję też okolice: {d.obszar.join(', ')}.</p>
       )}
+    </Container>
+  </section>
+
+  <section>
+    <Container class="py-16 sm:py-24">
+      <div class="rounded-card bg-ink p-8 text-center text-white sm:p-12">
+        <h2 class="font-display text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold text-balance">
+          Masz firmę w {d.miastoW ?? d.miasto}? Pogadajmy
+        </h2>
+        <p class="mx-auto mt-3 max-w-[48ch] leading-[1.6] text-white/70 text-pretty">
+          Bezpłatnie i bez zobowiązań. Powiem wprost, co da się zrobić i ile to kosztuje. Pracuję
+          zdalnie, więc odległość nie gra roli.
+        </p>
+        <div class="mt-7">
+          <Button href="/kontakt" variant="primary" size="lg">
+            Umów bezpłatną rozmowę
+          </Button>
+        </div>
+      </div>
     </Container>
   </section>
 </StronaLayout>

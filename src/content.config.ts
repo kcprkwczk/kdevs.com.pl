@@ -144,6 +144,7 @@ const lokalne = defineCollection({
   schema: ({ image }) =>
     z.object({
       miasto: z.string(),
+      miastoW: z.string().optional(), // miasto w miejscowniku, np. „Katowicach" (frazy „w ...")
       region: z.string(),
       title: z.string(),
       opis: z.string(),

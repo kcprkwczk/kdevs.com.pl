@@ -76,6 +76,15 @@ const uslugi = defineCollection({
           }),
         )
         .default([]),
+      // Opcjonalny produkt opieki (abonament po wdrożeniu).
+      opieka: z
+        .object({
+          cena: z.string(),
+          opis: z.string(),
+          zawiera: z.array(z.string()).default([]),
+          gwiazdka: z.string().optional(),
+        })
+        .optional(),
       cta: z.object({ tekst: z.string(), href: z.string() }).optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),

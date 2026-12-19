@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
 
 Najważniejsze fakty:
 - Właściciel i jedyny wykonawca: Kacper Kawczak. Komercyjne doświadczenie z software house'ów, projekty dla większych firm.
-- Zakres usług: strony internetowe (od 1500 zł), aplikacje webowe (wycena indywidualna), automatyzacje i AI (od 300 zł).
+- Zakres usług: strony internetowe (od 1999 zł), aplikacje webowe (wycena indywidualna), automatyzacje i AI (od 300 zł).
 - Strony buduję na WordPressie, Webflow, Shopify albo na własnym, szybkim kodzie. Technologię dobieram pod cel klienta.
 - Klient sam edytuje treści w panelu, a kod i domena należą do niego od pierwszego dnia.
 - Gwarancje: poprawki do skutku w ustalonym zakresie, termin na piśmie, wsparcie po starcie, zawsze umowa i faktura.

@@ -60,7 +60,7 @@ Dane firmy (NIP, adres, telefon, e-mail), nawigacja i proces współpracy: `src/
 - Przekaz **ogólnopolski/zdalny**. Śląsk, Małopolska, Katowice i Kraków to tylko lokalne SEO (podstrony `/lokalnie`), NIE granica obsługi.
 - **Bez AI-slopu**: zero spacjowanych myślników „—". Krótkie, zróżnicowane zdania. Zakresy i czasy z dywizem („2-4 tygodnie"). Tytuły stron z „|".
 - **Bez widocznych placeholderów** na stronie. Brakuje danych → zapytaj właściciela albo przyjmij rozsądne założenie i zaznacz to poza stroną.
-- **Ceny tylko z tabeli**: strony od 1500 zł, automatyzacje od 300 zł, aplikacje zawsze „wycena indywidualna" (bez kwoty). Reszta: „wycena indywidualna".
+- **Ceny tylko z tabeli**: strony od 1999 zł (prosta wizytówka 1999 zł stała cena), automatyzacje od 300 zł, aplikacje zawsze „wycena indywidualna" (bez kwoty). Opieka strony od 89 zł/mc (z hostingiem). Reszta: „wycena indywidualna".
 - **Nie wymyślaj faktów** (klientów, opinii, logotypów, liczb typu „50+ projektów"). Realizacje bez prawdziwego wdrożenia oznaczaj jako `koncept`/`demo`.
 - **Zakaz konkurencji**: nie oferuj voicebotów ani callbotów; nie wymieniaj firm, dla których Kacper pracował.
 - Zwracaj się do klienta na „Ty". Każda strona: jeden `<h1>`, jedno główne CTA.

@@ -5,6 +5,7 @@ import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import FaqAkordeon from '../components/ui/FaqAkordeon.astro';
 import SchematEyebrow from '../components/ui/SchematEyebrow.astro';
+import Tick from '../components/ui/Tick.astro';
 import { faqPage, okruszki } from '../lib/schema';
 import { proces } from '../config/proces';
 
@@ -49,6 +50,8 @@ const nr = () => String(++_sek).padStart(2, '0');
 const h2Sec =
   'font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold tracking-tight text-balance text-ink';
 
+const typy = ['start', 'gate', 'core', 'ship', 'open'];
+
 const jsonLd = [
   okruszki([{ nazwa: 'Start', sciezka: '/' }, { nazwa: 'Jak pracuję' }]),
   ...(faqItems.length ? [faqPage(faqItems)] : []),
@@ -83,29 +86,52 @@ const jsonLd = [
     </Container>
   </section>
 
-  {/* Proces — oś czasu */}
+  {/* Proces — oś pomiarowa */}
   <section>
     <Container class="py-12 sm:py-16">
       <SchematEyebrow nr={nr()} label="Proces" class="mb-3" />
       <h2 class={h2Sec}>Pięć kroków, od rozmowy po opiekę</h2>
-      <ol class="os mt-10">
-        {proces.map((krok, i) => (
-          <li class="etap">
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <div class="body">
-              <div class="head">
-                <h3>{krok.tytul}</h3>
+      <ol class="os mt-12">
+        <li class="meta" aria-hidden="true">
+          <span class="m-czas">Czas</span>
+          <span class="m-etap">Etap</span>
+        </li>
+        {proces.map((krok, i) => {
+          const typ = typy[i] ?? 'gate';
+          const faza = i === 0 ? 'Ustalenia' : i === 2 ? 'Budowa i opieka' : null;
+          const twardy = typ === 'gate' || typ === 'core' || typ === 'ship';
+          return (
+            <li class:list={['etap', typ]}>
+              <div class="datum">
+                <span class="coord">
+                  {String(i + 1).padStart(2, '0')}
+                  <i>/</i>
+                  {String(proces.length).padStart(2, '0')}
+                </span>
                 <span class="czas">{krok.czas}</span>
               </div>
-              <p class="opis">{krok.opis}</p>
-              {krok.szczegoly && <p class="det">{krok.szczegoly}</p>}
-              <p class="efekt">
-                <span class="lab">Dostajesz</span>
-                {krok.dostajesz}
-              </p>
-            </div>
-          </li>
-        ))}
+              <span class="wezel" aria-hidden="true" />
+              <div class="body">
+                {faza && <span class="faza-lab">{faza}</span>}
+                <h3 class="tytul">{krok.tytul}</h3>
+                <p class="opis">{krok.opis}</p>
+                {krok.szczegoly && <p class="det">{krok.szczegoly}</p>}
+                {twardy ? (
+                  <p class="wyjscie">
+                    <span class="wy-lab">Wyjście</span>
+                    <Tick size={14} class="wy-tick" />
+                    <span>{krok.dostajesz}</span>
+                  </p>
+                ) : (
+                  <p class="nota">{krok.dostajesz}</p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+        <li class="koniec" aria-hidden="true">
+          <span class="koniec-lab">bez daty zakończenia</span>
+        </li>
       </ol>
     </Container>
   </section>
@@ -194,104 +220,361 @@ const jsonLd = [
 <style>
   .os {
     position: relative;
-    max-width: 44rem;
+    max-width: 46rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    --gutter: 5.5rem;
+    --rail: 2.75rem;
+    --gap: 1.5rem;
+    --node-y: 0.55rem;
+    --rail-x: calc(var(--gutter) + var(--gap) + var(--rail) / 2);
   }
+
+  /* faintowa skala pomiarowa za osią (sygnał „to mierzy czas") */
+  .os::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 3rem;
+    width: 7px;
+    z-index: 0;
+    pointer-events: none;
+    left: calc(var(--rail-x) - 3.5px);
+    background: repeating-linear-gradient(to bottom, var(--color-grid) 0 1px, transparent 1px 13px);
+  }
+
+  /* legenda kolumn */
+  .meta {
+    display: grid;
+    grid-template-columns: var(--gutter) var(--rail) 1fr;
+    column-gap: var(--gap);
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-ink-faint);
+  }
+  .m-czas {
+    text-align: right;
+  }
+  .m-etap {
+    grid-column: 3;
+  }
+
+  /* stacja */
   .etap {
     position: relative;
     display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 1.4rem;
-    padding-bottom: 2.6rem;
+    column-gap: var(--gap);
+    padding-bottom: var(--pb, 3.2rem);
+    grid-template-columns: var(--gutter) var(--rail) 1fr;
+    grid-template-areas: 'datum rail body';
   }
-  .etap:last-child {
-    padding-bottom: 0;
+  .etap.start {
+    --pb: 2rem;
   }
+  .etap.gate {
+    --pb: 2rem;
+  }
+  .etap.core {
+    --pb: 5.5rem;
+  }
+  .etap.ship {
+    --pb: 2.2rem;
+  }
+  .etap.open {
+    --pb: 1.4rem;
+  }
+
+  /* segment osi = stan postępu */
   .etap::before {
     content: '';
     position: absolute;
-    left: 1.5rem;
+    left: var(--rail-x);
     top: 0;
     bottom: 0;
     width: 2px;
     transform: translateX(-50%);
-    background: var(--color-border);
-    z-index: 0;
-  }
-  .etap:first-child::before {
-    top: 1.5rem;
-  }
-  .etap:last-child::before {
-    bottom: calc(100% - 1.5rem);
-  }
-  .num {
-    position: relative;
+    background: var(--color-accent);
     z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    align-self: start;
-    border-radius: 999px;
-    border: 2px solid var(--color-accent);
-    background: var(--color-surface);
-    color: var(--color-accent-strong);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.05rem;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
   }
-  .head {
+  .etap.start::before {
+    top: calc(var(--node-y) + 6px);
+  }
+  .etap.core::before {
+    background: linear-gradient(to bottom, var(--color-accent), var(--color-border));
+  }
+  .etap.ship::before {
+    width: 1px;
+    background: var(--color-border);
+  }
+  .etap.open::before {
+    width: 0;
+    background: none;
+    border-left: 1.5px dashed var(--color-ink-faint);
+    bottom: -1.4rem;
+  }
+
+  /* leader-line: czas -> punkt na osi */
+  .etap::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    height: 1px;
+    background: var(--color-border);
+    top: calc(var(--node-y) + 6px);
+    left: calc(var(--gutter) + 0.4rem);
+    width: calc(var(--gap) + var(--rail) / 2 - 0.4rem);
+  }
+
+  /* kolumna wymiarowa */
+  .datum {
+    grid-area: datum;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    min-height: 3rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    text-align: right;
   }
-  .head h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.3rem, 2.4vw, 1.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    color: var(--color-ink);
+  .coord {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-faint);
+  }
+  .coord i {
+    font-style: normal;
+    color: var(--color-border);
+    padding: 0 0.12em;
   }
   .czas {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-soft);
+    max-width: 5.5rem;
+  }
+
+  /* węzeł na osi (knockout halo = linka wchodzi w węzeł) */
+  .wezel {
+    grid-area: rail;
+    justify-self: center;
+    position: relative;
+    z-index: 2;
+    margin-top: var(--node-y);
+    width: 12px;
+    height: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+  .start .wezel {
+    border-radius: 999px;
+    background: var(--color-accent);
+  }
+  .gate .wezel {
+    border-radius: 999px;
+    box-shadow:
+      inset 0 0 0 1.6px var(--color-ink),
+      0 0 0 4px var(--color-bg);
+  }
+  .core .wezel {
+    width: 22px;
+    height: 22px;
+    margin-top: calc(var(--node-y) - 5px);
+    border: 1px solid var(--color-border);
+  }
+  .core .wezel::before,
+  .core .wezel::after {
+    content: '';
+    position: absolute;
+    background: var(--color-accent);
+  }
+  .core .wezel::before {
+    left: 50%;
+    top: -4px;
+    bottom: -4px;
+    width: 1.5px;
+    transform: translateX(-50%);
+  }
+  .core .wezel::after {
+    top: 50%;
+    left: -4px;
+    right: -4px;
+    height: 1.5px;
+    transform: translateY(-50%);
+  }
+  .ship .wezel {
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-ink-soft),
+      0 0 0 4px var(--color-bg);
+  }
+  .open .wezel {
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    border: 1.5px dashed var(--color-ink-faint);
+    box-shadow: none;
+  }
+
+  /* treść o zmiennej wadze */
+  .body {
+    grid-area: body;
+    min-width: 0;
+  }
+  .faza-lab {
+    display: block;
+    margin-bottom: 0.65rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-ink-faint);
-    white-space: nowrap;
+    letter-spacing: 0.16em;
+    color: var(--color-ink-soft);
+  }
+  .faza-lab::before {
+    content: '';
+    display: inline-block;
+    width: 1.1rem;
+    height: 1px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    background: var(--color-border);
+  }
+  .tytul {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+  }
+  .core .tytul {
+    font-size: clamp(1.45rem, 2.8vw, 1.75rem);
   }
   .opis {
-    margin-top: 0.3rem;
+    margin-top: 0.35rem;
     font-weight: 500;
     color: var(--color-ink);
-    max-width: 60ch;
+    max-width: 58ch;
   }
   .det {
     margin-top: 0.4rem;
     color: var(--color-ink-soft);
-    max-width: 62ch;
+    max-width: 60ch;
   }
-  .efekt {
+  .core .opis,
+  .core .det {
+    max-width: 64ch;
+  }
+
+  /* twardy deliverable vs miękka nota */
+  .wyjscie {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
     margin-top: 1rem;
-    padding-left: 0.95rem;
-    border-left: 2px solid var(--color-accent);
-    color: var(--color-ink);
+    max-width: 52ch;
+    font-size: 0.95rem;
     font-weight: 500;
+    color: var(--color-ink);
+  }
+  .wy-lab {
+    flex: none;
+    padding-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-ink-faint);
+  }
+  .nota {
+    margin-top: 0.8rem;
+    color: var(--color-ink-soft);
     max-width: 52ch;
   }
-  .efekt .lab {
-    display: block;
-    margin-bottom: 0.1rem;
+
+  /* terminal: otwarty koniec */
+  .koniec {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--gutter) var(--rail) 1fr;
+    column-gap: var(--gap);
+  }
+  .koniec::before {
+    content: '';
+    position: absolute;
+    left: var(--rail-x);
+    top: 0;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid var(--color-ink-faint);
+  }
+  .koniec-lab {
+    grid-column: 3;
+    padding-top: 0.1rem;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent-strong);
+    letter-spacing: 0.14em;
+    color: var(--color-ink-faint);
+  }
+
+  /* mobile: jedna oś przy lewej krawędzi */
+  @media (max-width: 640px) {
+    .os {
+      --gutter: 0rem;
+      --rail: 1.75rem;
+      --gap: 1rem;
+      --rail-x: calc(var(--rail) / 2);
+    }
+    .os::before {
+      top: 0.25rem;
+      bottom: 2rem;
+      left: calc(var(--rail-x) - 3.5px);
+    }
+    .meta {
+      display: none;
+    }
+    .etap {
+      grid-template-columns: var(--rail) 1fr;
+      column-gap: 1rem;
+      padding-bottom: var(--pb, 2.4rem);
+      grid-template-areas: 'rail datum' 'rail body';
+    }
+    .etap.core {
+      --pb: 3.4rem;
+    }
+    .etap.open {
+      --pb: 1.2rem;
+    }
+    .etap::after {
+      display: none;
+    }
+    .datum {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.6rem;
+      text-align: left;
+      margin-bottom: 0.2rem;
+    }
+    .czas {
+      max-width: none;
+      font-size: 1rem;
+    }
+    .koniec {
+      grid-template-columns: var(--rail) 1fr;
+      column-gap: 1rem;
+    }
   }
 </style>

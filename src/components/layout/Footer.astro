@@ -71,7 +71,9 @@ const miasta = (await getCollection('lokalne', ({ data }) => !data.draft && !dat
   <div class="border-t border-white/10">
     <Container class="flex flex-col gap-2 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © {rok} KDevs{ready(company.nip) && <span> · NIP {company.nip}</span>}
+        © {rok} {ready(company.nazwaPrawna) ? company.nazwaPrawna : 'KDevs'}
+        {ready(company.nip) && <span> · NIP {company.nip}</span>}
+        {ready(company.regon) && <span> · REGON {company.regon}</span>}
       </p>
       <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
         {ready(company.email) ? (

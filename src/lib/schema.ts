@@ -34,11 +34,13 @@ export function organizacja(): Json {
     '@type': 'ProfessionalService',
     '@id': ORG_ID,
     name: company.marka,
+    ...(ready(company.nazwaPrawna) ? { legalName: company.nazwaPrawna } : {}),
     url: site.url,
     image: abs('/favicon.svg'),
     logo: abs('/favicon.svg'),
     description: site.description,
     priceRange: 'od 300 zł',
+    ...(ready(company.nip) ? { vatID: `PL${company.nip}`, taxID: company.nip } : {}),
     areaServed: ['Polska', ...company.obszarDzialania],
     sameAs,
     founder: {

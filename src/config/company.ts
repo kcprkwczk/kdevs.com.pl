@@ -8,12 +8,12 @@
 export const company = {
   // Tożsamość
   marka: 'KDevs',
-  nazwaPrawna: '[[DO UZUPEŁNIENIA: pełna nazwa działalności, np. "Kacper Kawczak KDevs"]]',
+  nazwaPrawna: 'Kacper Kawczak KDevs',
   wlasciciel: 'Kacper Kawczak',
   stronaOsobista: 'https://kdevs.app',
 
   // Identyfikatory
-  nip: '[[DO UZUPEŁNIENIA: NIP]]',
+  nip: '5492490359',
   regon: '[[DO UZUPEŁNIENIA: REGON (opcjonalnie)]]',
 
   // Kontakt
@@ -28,7 +28,7 @@ export const company = {
   adres: {
     ulica: '[[DO UZUPEŁNIENIA: ulica i numer]]',
     kodPocztowy: '[[DO UZUPEŁNIENIA: kod]]',
-    miasto: '[[DO UZUPEŁNIENIA: miasto]]',
+    miasto: 'Zaborze',
     kraj: 'Polska',
   },
 

@@ -1,20 +1,20 @@
+# Serwer strony (Astro @astrojs/node) za Caddy.
+# Deploy: git pull && docker compose up -d --build (patrz .github/workflows/deploy.yml).
+# Caddy (z /srv/infra, sieć hosta) łączy się przez 127.0.0.1:4321.
 services:
-  web:
+  site:
     build: .
     image: kdevs-com-pl:latest
-    container_name: kdevs-com-pl
+    container_name: kdevs-site
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
-      - HOST=0.0.0.0
-      - PORT=4321
-    # Nasłuch tylko lokalnie — ruch z zewnątrz obsługuje Caddy (reverse proxy).
+      HOST: 0.0.0.0
+      PORT: "4321"
+    # Formularz /api/contact: puste SMTP_* = tryb logowania (bez wysyłki).
+    # Aby wysyłał maile, utwórz .env.production (SMTP_HOST/PORT/USER/PASS/FROM, CONTACT_TO)
+    # i odkomentuj env_file. Plik jest w .gitignore — nie trafia do repo.
+    # env_file:
+    #   - .env.production
     ports:
-      - '127.0.0.1:4321:4321'
-    healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4321/']
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
+      # Tylko lokalnie — Caddy i healthcheck deployu łączą się po 127.0.0.1. Z zewnątrz: przez Caddy.
+      - "127.0.0.1:4321:4321"
